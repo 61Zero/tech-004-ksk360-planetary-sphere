@@ -3,319 +3,386 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>61Zero Tech-004 | Сфера KSK-360 и Фрактальный поиск</title>
+<title>61Zero Tech-004 | Сферическая ОС KSK-360</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin:0; background:#000000; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
-  #topBar { position:fixed; top:12px; left:12px; right:12px; z-index:15; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
-  .search-box { pointer-events:auto; display:flex; align-items:center; background:rgba(12,18,32,0.9); border:1.5px solid #00f5d4; border-radius:24px; padding:6px 12px; box-shadow:0 0 18px rgba(0,245,212,0.28); }
-  .search-box input { flex:1; background:transparent; border:none; color:#fff; font-size:15px; outline:none; padding:4px 8px; }
-  .icon-btn { background:none; border:none; color:#00f5d4; font-size:18px; padding:4px 8px; cursor:pointer; }
+  body { margin:0; background:#02040a; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
+  #topHud { position:fixed; top:10px; left:12px; right:12px; z-index:15; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+  .badge { pointer-events:auto; background:rgba(8,14,28,0.92); border:1.5px solid #00bbf9; padding:5px 12px; border-radius:16px; font-size:12px; color:#00f5d4; box-shadow:0 0 12px rgba(0,187,249,0.35); }
+  .nav-btn { pointer-events:auto; background:linear-gradient(135deg,#00bbf9,#9b5de5); color:#fff; border:none; padding:6px 12px; border-radius:14px; font-size:12px; font-weight:bold; cursor:pointer; }
+  #orbitSearch { position:fixed; top:46px; left:50%; transform:translateX(-50%); width:94%; max-width:440px; z-index:16; pointer-events:auto; }
+  .arc-bar { display:flex; align-items:center; background:rgba(6,12,24,0.94); border:1.5px solid #00f5d4; border-radius:24px; padding:5px 12px; box-shadow:0 0 20px rgba(0,245,212,0.3); }
+  .arc-bar input { flex:1; background:transparent; border:none; color:#fff; font-size:14px; outline:none; padding:4px 6px; }
+  .icon-btn { background:none; border:none; color:#00f5d4; font-size:17px; padding:3px 6px; cursor:pointer; }
   .icon-btn.active { color:#f15bb5; }
-  .sub-hud { display:flex; justify-content:space-between; align-items:center; }
-  .badge { pointer-events:auto; background:rgba(12,16,28,0.85); border:1px solid #9b5de5; padding:5px 12px; border-radius:16px; font-size:12px; color:#d8dee9; }
-  .nav-btn { pointer-events:auto; background:linear-gradient(135deg,#00bbf9,#9b5de5); color:#fff; border:none; padding:5px 12px; border-radius:16px; font-size:12px; font-weight:bold; cursor:pointer; }
-  #panel { position:fixed; bottom:16px; left:14px; right:14px; background:rgba(10,12,24,0.95); border:1.5px solid #00f5d4; box-shadow:0 0 25px rgba(0,245,212,0.35); border-radius:16px; padding:15px; display:none; z-index:20; }
+  #panel { position:fixed; bottom:14px; left:14px; right:14px; background:rgba(8,12,24,0.96); border:1.5px solid #00f5d4; box-shadow:0 0 28px rgba(0,245,212,0.45); border-radius:16px; padding:15px; display:none; z-index:25; }
   #panel h3 { margin:0 0 6px 0; color:#00f5d4; font-size:17px; }
-  #panel p { margin:0 0 12px 0; font-size:14px; line-height:1.4; color:#e2e8f0; }
+  #panel p { margin:0 0 10px 0; font-size:14px; line-height:1.4; color:#e2e8f0; }
+  #pLink { display:none; color:#00bbf9; font-size:13px; text-decoration:underline; margin-bottom:10px; }
   canvas { display:block; width:100vw; height:100vh; }
 </style>
 </head>
 <body>
-<div id="topBar">
-  <div class="search-box">
-    <span style="color:#00f5d4;font-size:16px;">&#128269;</span>
-    <input type="text" id="searchInput" placeholder="Фрактальный поиск по планете 360..." oninput="filterSphere()">
-    <button class="icon-btn" id="micBtn" onclick="startVoice()" title="Голосовой поиск">&#127908;</button>
-    <button class="icon-btn" onclick="document.getElementById('camInput').click()" title="Поиск по камере">&#128247;</button>
+<div id="topHud">
+  <div class="badge" id="levelTitle">61Zero | Сфера KSK-360 (Уровень 1)</div>
+  <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; Назад</button>
+</div>
+<div id="orbitSearch">
+  <div class="arc-bar">
+    <span style="color:#00f5d4;font-size:15px;">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="Найти: школа, спорт, аптека, игры, книги..." oninput="filterSphere()">
+    <button class="icon-btn" id="micBtn" onclick="startVoice()" title="Голос">&#127908;</button>
+    <button class="icon-btn" onclick="document.getElementById('camInput').click()" title="Камера">&#128247;</button>
     <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCam(this)">
   </div>
-  <div class="sub-hud">
-    <div class="badge" id="levelTitle">61Zero | Орбита KSK-360</div>
-    <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; Назад</button>
-  </div>
 </div>
-
 <canvas id="c"></canvas>
-
 <div id="panel">
   <h3 id="pTitle"></h3>
   <p id="pDesc"></p>
-  <button class="nav-btn" onclick="diveIn()" id="diveBtn">Погрузиться внутрь &#8594;</button>
+  <a id="pLink" href="#" target="_blank">Открыть внешний шлюз / ресурс &#8599;</a><br>
+  <button class="nav-btn" onclick="diveIn()" id="diveBtn">Погрузиться глубже &#8594;</button>
   <button class="nav-btn" onclick="closePanel()" style="background:#262b40; margin-left:8px;">Закрыть</button>
 </div>
-
 <script>
-const cvs = document.getElementById('c');
-const ctx = cvs.getContext('2d');
-let W, H, R, OZONE_R, pulse = 0;
+var cvs = document.getElementById('c');
+var ctx = cvs.getContext('2d');
+var W, H, R, pulse = 0;
 
 function resize() {
   W = cvs.width = window.innerWidth;
   H = cvs.height = window.innerHeight;
-  R = Math.min(W, H) * 0.34;
-  OZONE_R = R * 1.26;
+  R = Math.min(W, H) * 0.44;
 }
 window.addEventListener('resize', resize);
 resize();
 
-const ROOT_SECTORS = [
-  { title: "ПРОДОВОЛЬСТВИЕ", tags: "зерно мука масло вода еда", desc: "Прямая планетарная логистика: зерно, мука, масло, вода без перекупщиков.", sub: [
-    { title: "ЗЕРНО И МУКА", desc: "Прямые слоты от производителей и маршруты сухогрузов помощи." },
-    { title: "МАСЛО И ВОДА", desc: "Контроль продовольственной безопасности регионов." },
-    { title: "АГРО-РЕЗЕРВ", desc: "Глобальный баланс запасов и распределение в зоны нехватки." }
+var ROOT_SECTORS = [
+  { title: "КАТАЛОГИЗАТОР", tags: "каталог все приложения реестр 214 поиск список", desc: "Единый умный каталогизатор цивилизации: все приложения смартфона, базы знаний и 214 разработок 61Zero в одном шаре.", sub: [
+    { title: "РУССКИЕ СЕРВИСЫ", desc: "Яндекс, Алиса, Госуслуги, Rutube, ВК и суверенные цифровые платформы.", link: "https://ya.ru", sub: [
+      { title: "ЯНДЕКС И АЛИСА", desc: "Поиск, навигатор, погода и голосовой помощник.", link: "https://ya.ru" },
+      { title: "ГОСУСЛУГИ", desc: "Документы, запись к врачу и государственные сервисы.", link: "https://gosuslugi.ru" },
+      { title: "RUTUBE ВИДЕО", desc: "Видеохостинг, фильмы, лекции и трансляции.", link: "https://rutube.ru" }
+    ]},
+    { title: "КАТАЛОГ 61ZERO (214)", desc: "Реестр инженерных и научных разработок лаборатории 61Zero.", link: "https://github.com" },
+    { title: "ЗАЩИТА И ТУННЕЛЬ", desc: "Шифрование трафика, проверка подлинности сайтов и этический фильтр Прави." }
   ]},
-  { title: "АПТЕКА И МЕДИЦИНА", tags: "лекарства врачи здоровье клиника", desc: "Поиск лекарств для граждан + закрытый верифицированный шлюз для клиник и науки.", sub: [
-    { title: "НАРОДНАЯ АПТЕКА", desc: "Поиск жизненно важных препаратов с автопереводом инструкций." },
-    { title: "СПЕЦ-КОНТУР", desc: "Криптографически верифицированный оборот для медцентров и НИИ." },
-    { title: "ДОНОРЫ И ПОМОЩЬ", desc: "Экстренная координация врачей и гуманитарных бортов." }
+  { title: "ОБУЧЕНИЕ И ШКОЛА", tags: "школа учеба книги уроки репетитор курсы язык", desc: "Образование без границ: школьная программа, умный ИИ-репетитор, книги и изучение языков.", sub: [
+    { title: "ШКОЛА 1-11 КЛАСС", desc: "Понятные разборы по математике, физике, химии и истории для детей и взрослых." },
+    { title: "КНИГИ И АРХИВ", desc: "Открытые библиотеки, аудиокниги и научные архивы.", link: "https://wikipedia.org" },
+    { title: "УМНЫЙ РЕПЕТИТОР", desc: "Персональное обучение в диалоге с локальным ИИ-наставником." }
   ]},
-  { title: "СОЦИАЛКА 2.0", tags: "семья помощь дети инвалиды фонд", desc: "Прямая опора многодетным семьям, людям с инвалидностью и пожилым.", sub: [
-    { title: "ПОДДЕРЖКА СЕМЕЙ", desc: "Адресная помощь без бюрократии и посредников." },
-    { title: "ДОСТУПНАЯ СРЕДА", desc: "Адаптивные технологии и реабилитация." },
-    { title: "ФОНД ЦИВИЛИЗАЦИИ", desc: "Общественные ресурсы в управлении этического контура Прави." }
+  { title: "СПОРТ И ТРЕНИРОВКИ", tags: "спортзал фитнес зарядка бег здоровье пульс", desc: "Физическая форма и здоровье: тренировки дома, карта спортзалов и контроль нагрузки.", sub: [
+    { title: "ТРЕНИРОВКИ ДОМА", desc: "Программы упражнений без тренажёров на каждый день." },
+    { title: "СПОРТЗАЛЫ РЯДОМ", desc: "Поиск секций, бассейнов и спортивных площадок в городе." },
+    { title: "ПУЛЬС И ВОССТАНОВЛЕНИЕ", desc: "Контроль сна, дыхания и биоритмов человека." }
   ]},
-  { title: "ТЕХНИКА (ТЕХ-003)", tags: "ноутбук планшет android ремонт детали", desc: "Вторая жизнь устройств, обмен деталями и победа над скрытой арендой.", sub: [
-    { title: "БАРАХОЛКА 2.0", desc: "Прямой обмен старыми ноутбуками, платами и инструментом." },
-    { title: "ШЛЮЗ ANDROID", desc: "Подключение старых планшетов к локальному ИИ-кластеру." },
-    { title: "МАСТЕРСКАЯ 61ZERO", desc: "Схемы и прошивки диагностики АКБ и плат (Tech-001, Tech-002)." }
+  { title: "АПТЕКА И МЕДИЦИНА", tags: "лекарства врач больница здоровье таблетки рецепты", desc: "Народная аптека, поиск лекарств и верифицированный контур для клиник и науки.", sub: [
+    { title: "ПОИСК ЛЕКАРСТВ", desc: "Инструкции простым языком, аналоги и наличие в аптеках." },
+    { title: "СПЕЦ-КОНТУР НИИ", desc: "Криптографически защищённый оборот для медцентров и лабораторий." },
+    { title: "ЭКСТРЕННАЯ ПОМОЩЬ", desc: "Памятки первой помощи и связь с дежурными врачами." }
   ]},
-  { title: "ПЕРЕВОДЧИК И СВЯЗЬ", tags: "язык голос чат мессенджер щит", desc: "Голосовой и текстовый мост на все языки мира с блокировкой криминала.", sub: [
-    { title: "ГОЛОС БЕЗ ГРАНИЦ", desc: "Мгновенный перевод речи между любыми устройствами." },
-    { title: "ЩИТ ПРАВИ", desc: "Автоматическая блокировка наркоторговли, насилия и криминала." },
-    { title: "ВЕРИФИКАЦИЯ ПРАВДЫ", desc: "Защита от подделок и дезинформации." }
+  { title: "ПРОДОВОЛЬСТВИЕ", tags: "еда зерно мука масло вода продукты магазин", desc: "Продовольственная безопасность: от фермерского рынка до планетарных поставок зерна.", sub: [
+    { title: "ЗЕРНО, МУКА, МАСЛО", desc: "Прямые слоты производителей и маршруты сухогрузов без перекупщиков." },
+    { title: "ФЕРМЕРСКАЯ ЛАВКА", desc: "Свежие продукты напрямую от хозяйств вашего региона." }
   ]},
-  { title: "ВЕКТОР К ЗВЁЗДАМ", tags: "космос ракета плазма энергия фркс", desc: "Образование, энергетика, ФРКС и выход человечества в космос.", sub: [
-    { title: "ЭНЕРГИЯ И ПЛАЗМА", desc: "Фрактальная реактивная камера сгорания и чистая энергетика." },
-    { title: "НАУКА И РОБОТЫ", desc: "Открытые лаборатории и роботизированные стенды." },
-    { title: "КОСМИЧЕСКИЙ МОСТ", desc: "Подготовка кадров и технологий для орбитальных станций." }
+  { title: "СВЯЗЬ И ПЕРЕВОДЧИК", tags: "переводчик чат мессенджер голос звонки иностранный", desc: "Этический мессенджер и мгновенный голосовой переводчик на все языки мира.", sub: [
+    { title: "ПЕРЕВОДЧИК 360", desc: "Голосовой и текстовый перевод в реальном времени без языковых барьеров." },
+    { title: "ЩИТ ОТ КРИМИНАЛА", desc: "Блокировка спама, мошенников, наркоторговли и насилия на уровне протокола." }
   ]},
-  { title: "ЭНЕРГИЯ И АКБ", tags: "батарея аккумулятор пожар скутер плата", desc: "Диагностика накопителей и защита от пожаров (Tech-001 / Tech-002).", sub: [
-    { title: "УЗИ БАТАРЕЙ", desc: "Импедансная спектроскопия ячеек без глубокого разряда." },
-    { title: "РЕНТГЕН ПЛАТ", desc: "Раннее обнаружение предынфарктных утечек и микротрещин." }
+  { title: "ИГРЫ И МЕДИА", tags: "игры шахматы кино музыка suno развлечения", desc: "Умные игры, синтез музыки, кино и созидательный досуг.", sub: [
+    { title: "ШАХМАТЫ И ЛОГИКА", desc: "Тренировка интеллекта, головоломки и стратегии." },
+    { title: "МУЗЫКА 61ZERO (SUNO)", desc: "Концептуальные треки и звуковые полотна лаборатории.", link: "https://suno.com" }
   ]},
-  { title: "АРХИВ ЗНАНИЙ", tags: "книга каталог 214 наука цод", desc: "Открытая книга цивилизации и память рода на локальных узлах.", sub: [
-    { title: "КАТАЛОГ 214", desc: "Полный реестр технологий Института тварности бытия." },
-    { title: "АВТОНОМНЫЙ ЦОД", desc: "Хранение знаний на распределённых флеш-узлах." }
+  { title: "ТЕХНИКА И ДОМ", tags: "ремонт ноутбук планшет авито барахолка батарея", desc: "Вторая жизнь устройств, обмен деталями и диагностика электроники.", sub: [
+    { title: "БАРАХОЛКА 2.0", desc: "Прямой обмен старыми ноутбуками, запчастями и инструментом." },
+    { title: "МАСТЕРСКАЯ 61ZERO", desc: "УЗИ батарей (Tech-001), Рентген плат (Tech-002) и CrownOS (Tech-003).", link: "https://github.com" }
   ]}
 ];
+var ORBIT_MODES = [
+  { label: "КАТАЛОГ", action: "catalog" },
+  { label: "ВИДЕО", action: "video" },
+  { label: "ГОЛОС", action: "voice" },
+  { label: "КАМЕРА", action: "cam" },
+  { label: "61ZERO", action: "61zero" }
+];
 
-const DOTS = [];
-for (let latI = -14; latI <= 14; latI++) {
-  const lat = (latI / 14) * (Math.PI / 2);
-  const count = Math.max(8, Math.round(Math.cos(lat) * 52));
-  for (let i = 0; i < count; i++) {
-    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 1 });
+var baseList = ROOT_SECTORS;
+var activeList = ROOT_SECTORS;
+var historyStack = [];
+var scrollX = 0, scrollY = 0;
+var velX = 0, velY = 0;
+var ringAngle = 0, ringVel = 0;
+var dragMode = null;
+var lastX = 0, lastY = 0, startX = 0, startY = 0, lastAngle = 0;
+var selectedSector = null;
+var renderedNodes = [];
+var renderedRingNodes = [];
+
+var SLOTS = [];
+var ringLats = [-0.78, -0.26, 0.26, 0.78];
+for (var rIdx = 0; rIdx < ringLats.length; rIdx++) {
+  var lat = ringLats[rIdx];
+  var count = (rIdx === 1 || rIdx === 2) ? 3 : 2;
+  for (var i = 0; i < count; i++) {
+    var lon = ((i / count) - 0.5) * 1.85 + (rIdx % 2 ? 0.28 : -0.14);
+    SLOTS.push({ lat: lat, lon: lon });
   }
 }
-for (let latI = -10; latI <= 10; latI++) {
-  const lat = (latI / 10) * (Math.PI / 2);
-  const count = Math.max(6, Math.round(Math.cos(lat) * 36));
-  for (let i = 0; i < count; i++) {
-    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 2 });
-  }
-}
-for (let latI = -5; latI <= 5; latI++) {
-  const lat = (latI / 5) * (Math.PI / 2);
-  const count = Math.max(4, Math.round(Math.cos(lat) * 16));
-  for (let i = 0; i < count; i++) {
-    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 0 });
-  }
-}
-
-let baseList = ROOT_SECTORS;
-let activeList = ROOT_SECTORS;
-let historyStack = [];
-let scrollX = 0, scrollY = 0;
-let velX = 0.0035, velY = 0.0012;
-let dragging = false, lastX = 0, lastY = 0, startX = 0, startY = 0;
-let selectedSector = null;
-let renderedNodes = [];
-
-const SLOTS = [];
-[-0.72, -0.24, 0.24, 0.72].forEach((lat, rIdx) => {
-  const count = (rIdx === 1 || rIdx === 2) ? 3 : 2;
-  for (let i = 0; i < count; i++) {
-    const lon = ((i / count) - 0.5) * 1.7 + (rIdx % 2 ? 0.22 : -0.1);
-    SLOTS.push({ lat, lon });
-  }
-});
 
 function getInfiniteItem(slotIdx, sx, sy) {
-  if (!activeList.length) return { title: "НЕТ СОВПАДЕНИЙ", desc: "Попробуйте изменить поисковый запрос." };
-  const stepX = Math.floor(sx / 0.55);
-  const stepY = Math.floor(sy / 0.55);
-  const vIdx = slotIdx + stepX * 3 + stepY * 5;
-  const len = activeList.length;
+  if (!activeList.length) return { title: "НЕТ СОВПАДЕНИЙ", desc: "Попробуйте другой запрос в поиске." };
+  var stepX = Math.floor(sx / 0.58);
+  var stepY = Math.floor(sy / 0.58);
+  var vIdx = slotIdx + stepX * 3 + stepY * 5;
+  var len = activeList.length;
   return activeList[((vIdx % len) + len) % len];
 }
 
 function draw() {
-  ctx.fillStyle = '#000000';
+  ctx.fillStyle = '#02040a';
   ctx.fillRect(0, 0, W, H);
-  const cx = W / 2, cy = H / 2 + 24;
-  pulse += 0.04;
+  var cx = W / 2, cy = H / 2 + 28;
+  var ringR = R * 1.13;
 
-  if (!dragging) {
+  if (!dragMode) {
     scrollX += velX;
     scrollY += velY;
-    velX *= 0.96;
-    velY *= 0.96;
+    ringAngle += ringVel;
+    velX *= 0.93;
+    velY *= 0.93;
+    ringVel *= 0.93;
   }
 
-  const ozoneGrad = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, OZONE_R * 1.15);
-  ozoneGrad.addColorStop(0, 'rgba(0, 245, 212, 0.05)');
-  ozoneGrad.addColorStop(0.55, 'rgba(0, 187, 249, 0.22)');
-  ozoneGrad.addColorStop(0.82, 'rgba(155, 93, 229, 0.25)');
-  ozoneGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = ozoneGrad;
+  // Внешний вращающийся ободок поиска
+  ctx.save();
+  ctx.strokeStyle = 'rgba(0, 187, 249, 0.45)';
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(cx, cy, OZONE_R * 1.15, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.strokeStyle = 'rgba(0, 245, 212, 0.25)';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.arc(cx, cy, OZONE_R, 0, Math.PI * 2);
+  ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
   ctx.stroke();
 
-  const coreScale = 0.26 + Math.sin(pulse) * 0.015;
-  DOTS.forEach(d => {
-    const speed = d.layer === 0 ? -1.4 : (d.layer === 2 ? 0.7 : 1.0);
-    const rotLon = d.lon + scrollX * speed;
-    const rotLat = d.lat + scrollY * 0.65;
-    const x3 = Math.cos(rotLat) * Math.sin(rotLon);
-    const y3 = Math.sin(rotLat);
-    const z3 = Math.cos(rotLat) * Math.cos(rotLon);
+  renderedRingNodes = [];
+  for (var m = 0; m < ORBIT_MODES.length; m++) {
+    var ang = ringAngle + (m / ORBIT_MODES.length) * Math.PI * 2 - Math.PI / 2;
+    var rx = cx + ringR * Math.cos(ang);
+    var ry = cy + ringR * Math.sin(ang);
+    renderedRingNodes.push({ x: rx, y: ry, r: 24, mode: ORBIT_MODES[m] });
 
-    const rad = d.layer === 0 ? R * coreScale : (d.layer === 2 ? OZONE_R : R);
-    const px = cx + rad * x3;
-    const py = cy + rad * y3;
-    const depth = (z3 + 1) * 0.5;
-
+    ctx.fillStyle = '#081226';
+    ctx.strokeStyle = '#00f5d4';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(px, py, d.layer === 0 ? (1.1 + depth * 1.3) : (0.9 + depth * 1.6), 0, Math.PI * 2);
-    if (d.layer === 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + depth * 0.75})`;
-    } else {
-      const mix = Math.max(0, Math.min(1, (y3 - x3 + 1.4) / 2.8));
-      const rCol = Math.round(0 + mix * 175);
-      const gCol = Math.round(245 - mix * 160);
-      const bCol = Math.round(212 + mix * 43);
-      const alpha = d.layer === 2 ? (0.1 + depth * 0.45) : (0.15 + depth * 0.85);
-      ctx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + alpha + ')';
-    }
-    ctx.fill();
-  });
-
-  const fracX = ((scrollX % 0.55) + 0.55) % 0.55 - 0.275;
-  const fracY = ((scrollY % 0.55) + 0.55) % 0.55 - 0.275;
-  renderedNodes = [];
-
-  SLOTS.forEach((slot, idx) => {
-    const lon = slot.lon + fracX;
-    const lat = slot.lat + fracY;
-    const z = Math.cos(lat) * Math.cos(lon);
-    if (z <= 0.18) return;
-
-    const x = cx + OZONE_R * 0.96 * Math.cos(lat) * Math.sin(lon);
-    const y = cy + OZONE_R * 0.96 * Math.sin(lat);
-    const scale = Math.pow(z, 1.35) * 1.12;
-    const bw = 146 * scale;
-    const bh = 42 * scale;
-    const item = getInfiniteItem(idx, scrollX, scrollY);
-    renderedNodes.push({ x, y, bw, bh, z, item });
-  });
-
-  renderedNodes.sort((a, b) => a.z - b.z);
-
-  renderedNodes.forEach(n => {
-    ctx.save();
-    ctx.globalAlpha = Math.min(0.96, (n.z - 0.15) * 1.3);
-    const isCenter = n.z > 0.86;
-    ctx.fillStyle = isCenter ? 'rgba(14, 28, 48, 0.9)' : 'rgba(8, 12, 22, 0.72)';
-    ctx.strokeStyle = isCenter ? '#00f5d4' : '#9b5de5';
-    ctx.lineWidth = isCenter ? 2 : 1;
-    ctx.beginPath();
-    ctx.roundRect(n.x - n.bw/2, n.y - n.bh/2, n.bw, n.bh, 11);
+    ctx.arc(rx, ry, 23, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = isCenter ? '#00f5d4' : '#ffffff';
-    ctx.font = 'bold ' + Math.max(8, Math.round(11.5 * (n.bw / 140))) + 'px sans-serif';
+    ctx.fillStyle = '#00f5d4';
+    ctx.font = 'bold 9px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(n.item.title, n.x, n.y);
+    ctx.fillText(ORBIT_MODES[m].label, rx, ry);
+  }
+  ctx.restore();
+
+  // Цельноотлитый 3D-шар
+  var sphereGrad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.08, cx, cy, R);
+  sphereGrad.addColorStop(0, '#16284c');
+  sphereGrad.addColorStop(0.65, '#091124');
+  sphereGrad.addColorStop(1, '#03060f');
+  ctx.fillStyle = sphereGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = '#00bbf9';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Обрезаем плитки строго по контуру шара, чтобы они уходили за его край
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R - 2, 0, Math.PI * 2);
+  ctx.clip();
+
+  var fracX = ((scrollX % 0.58) + 0.58) % 0.58 - 0.29;
+  var fracY = ((scrollY % 0.58) + 0.58) % 0.58 - 0.29;
+  renderedNodes = [];
+
+  for (var idx = 0; idx < SLOTS.length; idx++) {
+    var slot = SLOTS[idx];
+    var lon = slot.lon + fracX;
+    var lat = slot.lat + fracY;
+    var cosLat = Math.cos(lat);
+    var cosLon = Math.cos(lon);
+    var z = cosLat * cosLon;
+    if (z <= 0.05) continue;
+
+    var x = cx + R * cosLat * Math.sin(lon);
+    var y = cy + R * Math.sin(lat);
+
+    // Реальное перспективное сплющивание плитки при уходе к краю шара
+    var squashX = Math.max(0.18, cosLon);
+    var squashY = Math.max(0.18, cosLat);
+    var depthScale = 0.45 + Math.pow(z, 1.3) * 0.65;
+    var bw = 152 * depthScale * squashX;
+    var bh = 52 * depthScale * squashY;
+    var item = getInfiniteItem(idx, scrollX, scrollY);
+    renderedNodes.push({ x: x, y: y, bw: bw, bh: bh, z: z, squashX: squashX, squashY: squashY, item: item });
+  }
+
+  renderedNodes.sort(function(a, b) { return a.z - b.z; });
+
+  for (var j = 0; j < renderedNodes.length; j++) {
+    var n = renderedNodes[j];
+    var isCenter = n.z > 0.88;
+    ctx.save();
+    ctx.translate(n.x, n.y);
+    ctx.globalAlpha = Math.min(1, n.z * 1.25);
+
+    var tileGrad = ctx.createLinearGradient(-n.bw/2, -n.bh/2, n.bw/2, n.bh/2);
+    if (isCenter) {
+      tileGrad.addColorStop(0, '#0e3a5c');
+      tileGrad.addColorStop(1, '#2b1954');
+    } else {
+      tileGrad.addColorStop(0, '#0c162b');
+      tileGrad.addColorStop(1, '#140e29');
+    }
+
+    ctx.fillStyle = tileGrad;
+    ctx.strokeStyle = isCenter ? '#00f5d4' : '#536dfe';
+    ctx.lineWidth = isCenter ? 2.2 : 1;
+    ctx.beginPath();
+    ctx.roundRect(-n.bw/2, -n.bh/2, n.bw, n.bh, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    if (n.bw > 36 && n.bh > 14) {
+      ctx.save();
+      ctx.scale(n.squashX, n.squashY);
+      ctx.fillStyle = isCenter ? '#00f5d4' : '#e2e8f0';
+      ctx.font = 'bold ' + Math.max(8, Math.round(12 * (0.45 + Math.pow(n.z, 1.3) * 0.65))) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.item.title, 0, 0);
+      ctx.restore();
+    }
     ctx.restore();
-  });
+  }
+  ctx.restore();
 
   requestAnimationFrame(draw);
 }
+
 function filterSphere() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
   if (!q) { activeList = baseList; return; }
-  activeList = baseList.filter(item =>
-    item.title.toLowerCase().includes(q) ||
-    item.desc.toLowerCase().includes(q) ||
-    (item.tags && item.tags.includes(q))
-  );
+  activeList = baseList.filter(function(item) {
+    return item.title.toLowerCase().indexOf(q) !== -1 ||
+           item.desc.toLowerCase().indexOf(q) !== -1 ||
+           (item.tags && item.tags.indexOf(q) !== -1);
+  });
   scrollX = scrollY = 0;
 }
 
 function startVoice() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { alert("Голосовой ввод поддерживается в Chrome / Android браузере."); return; }
-  const rec = new SR();
+  var rec = new SR();
   rec.lang = 'ru-RU';
-  const btn = document.getElementById('micBtn');
+  var btn = document.getElementById('micBtn');
   btn.classList.add('active');
-  rec.onresult = e => {
+  rec.onresult = function(e) {
     document.getElementById('searchInput').value = e.results[0][0].transcript;
     filterSphere();
   };
-  rec.onend = () => btn.classList.remove('active');
+  rec.onend = function() { btn.classList.remove('active'); };
   rec.start();
 }
 
 function handleCam(input) {
   if (input.files && input.files[0]) {
-    openSector({
-      title: "ВИЗУАЛЬНЫЙ СКАНЕР (КАМЕРА)",
-      desc: "Снимок принят в контур анализа KSK-360 (" + input.files[0].name + ")."
-    });
+    openSector({ title: "ВИЗУАЛЬНЫЙ СКАНЕР", desc: "Кадр принят в контур KSK-360 (" + input.files[0].name + ")." });
   }
 }
 
-function onDown(x, y) { dragging = true; lastX = startX = x; lastY = startY = y; }
-function onMove(x, y) {
-  if (!dragging) return;
-  const dx = (x - lastX) / OZONE_R;
-  const dy = (y - lastY) / OZONE_R;
-  scrollX += dx; scrollY += dy;
-  velX = dx * 0.55; velY = dy * 0.55;
-  lastX = x; lastY = y;
+function onDown(x, y) {
+  var cx = W / 2, cy = H / 2 + 28;
+  var dist = Math.hypot(x - cx, y - cy);
+  startX = lastX = x;
+  startY = lastY = y;
+  if (dist > R && dist <= R * 1.35) {
+    dragMode = 'ring';
+    lastAngle = Math.atan2(y - cy, x - cx);
+  } else {
+    dragMode = 'sphere';
+  }
 }
+
+function onMove(x, y) {
+  if (!dragMode) return;
+  var cx = W / 2, cy = H / 2 + 28;
+  if (dragMode === 'ring') {
+    var ang = Math.atan2(y - cy, x - cx);
+    var dAng = ang - lastAngle;
+    ringAngle += dAng;
+    ringVel = dAng * 0.6;
+    lastAngle = ang;
+  } else {
+    var dx = (x - lastX) / R;
+    var dy = (y - lastY) / R;
+    scrollX += dx;
+    scrollY += dy;
+    velX = dx * 0.55;
+    velY = dy * 0.55;
+    lastX = x;
+    lastY = y;
+  }
+}
+
 function onUp(x, y) {
-  dragging = false;
+  var wasMode = dragMode;
+  dragMode = null;
   if (Math.hypot(x - startX, y - startY) < 10) {
-    for (let i = renderedNodes.length - 1; i >= 0; i--) {
-      const n = renderedNodes[i];
-      if (Math.abs(x - n.x) <= n.bw/2 && Math.abs(y - n.y) <= n.bh/2) { openSector(n.item); break; }
+    for (var m = 0; m < renderedRingNodes.length; m++) {
+      var rn = renderedRingNodes[m];
+      if (Math.hypot(x - rn.x, y - rn.y) <= rn.r) {
+        if (rn.mode.action === 'catalog') openSector(ROOT_SECTORS[0]);
+        if (rn.mode.action === 'video') openSector({ title: "ВИДЕО-ПОТОК 61ZERO", desc: "Прямой медиа-канал и трансляция стендов лаборатории.", link: "https://rutube.ru" });
+        if (rn.mode.action === 'voice') startVoice();
+        if (rn.mode.action === 'cam') document.getElementById('camInput').click();
+        if (rn.mode.action === '61zero') openSector({ title: "ЛАБОРАТОРИЯ 61ZERO", desc: "Все 214 разработок, код на GitHub и поддержка на Boosty.", link: "https://boosty.to" });
+        return;
+      }
+    }
+    for (var i = renderedNodes.length - 1; i >= 0; i--) {
+      var n = renderedNodes[i];
+      if (Math.abs(x - n.x) <= n.bw/2 && Math.abs(y - n.y) <= n.bh/2) {
+        openSector(n.item);
+        break;
+      }
     }
   }
 }
 
-cvs.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
-window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
-window.addEventListener('mouseup', e => onUp(e.clientX, e.clientY));
-cvs.addEventListener('touchstart', e => { const t = e.touches[0]; onDown(t.clientX, t.clientY); });
-cvs.addEventListener('touchmove', e => { const t = e.touches[0]; onMove(t.clientX, t.clientY); });
-cvs.addEventListener('touchend', e => { const t = e.changedTouches[0]; onUp(t.clientX, t.clientY); });
+cvs.addEventListener('mousedown', function(e) { onDown(e.clientX, e.clientY); });
+window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY); });
+window.addEventListener('mouseup', function(e) { onUp(e.clientX, e.clientY); });
+cvs.addEventListener('touchstart', function(e) { var t = e.touches[0]; onDown(t.clientX, t.clientY); });
+cvs.addEventListener('touchmove', function(e) { var t = e.touches[0]; onMove(t.clientX, t.clientY); });
+cvs.addEventListener('touchend', function(e) { var t = e.changedTouches[0]; onUp(t.clientX, t.clientY); });
 
 function openSector(item) {
   selectedSector = item;
   document.getElementById('pTitle').innerText = item.title;
   document.getElementById('pDesc').innerText = item.desc;
+  var linkEl = document.getElementById('pLink');
+  if (item.link) {
+    linkEl.href = item.link;
+    linkEl.style.display = 'inline-block';
+  } else {
+    linkEl.style.display = 'none';
+  }
   document.getElementById('diveBtn').style.display = item.sub ? 'inline-block' : 'none';
   document.getElementById('panel').style.display = 'block';
 }
@@ -325,13 +392,13 @@ function diveIn() {
   historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText });
   baseList = activeList = selectedSector.sub;
   document.getElementById('searchInput').value = '';
-  document.getElementById('levelTitle').innerText = 'Контур: ' + selectedSector.title;
+  document.getElementById('levelTitle').innerText = 'Уровень: ' + selectedSector.title;
   document.getElementById('backBtn').style.display = 'inline-block';
   scrollX = scrollY = 0; closePanel();
 }
 function goBack() {
   if (!historyStack.length) return;
-  const prev = historyStack.pop();
+  var prev = historyStack.pop();
   baseList = activeList = prev.list;
   document.getElementById('searchInput').value = '';
   document.getElementById('levelTitle').innerText = prev.title;
