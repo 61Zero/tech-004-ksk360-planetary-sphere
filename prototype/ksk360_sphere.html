@@ -410,12 +410,27 @@ function saveNewSlot() {
   var t = document.getElementById('newSlotTitle').value.trim().toUpperCase();
   var d = document.getElementById('newSlotDesc').value.trim();
   if (!t) return;
-  baseList.unshift({ title: t, tags: t.toLowerCase() + " " + d.toLowerCase(), desc: d || "Пользовательский слот KSK-360." });
-  activeList = baseList;
+  var newItem = { title: t, tags: t.toLowerCase() + " " + d.toLowerCase(), desc: d || "Пользовательский слот KSK-360." };
+  ROOT_SECTORS.unshift(newItem);
+  baseList = activeList = ROOT_SECTORS;
+  try {
+    var saved = JSON.parse(localStorage.getItem('ksk360_custom_slots') || '[]');
+    saved.unshift(newItem);
+    localStorage.setItem('ksk360_custom_slots', JSON.stringify(saved));
+  } catch (e) {}
   document.getElementById('newSlotTitle').value = '';
   document.getElementById('newSlotDesc').value = '';
   closePanel();
 }
+(function loadSavedSlots() {
+  try {
+    var saved = JSON.parse(localStorage.getItem('ksk360_custom_slots') || '[]');
+    for (var i = saved.length - 1; i >= 0; i--) {
+      ROOT_SECTORS.unshift(saved[i]);
+    }
+  } catch (e) {}
+})();
+
 function diveIn() {
   if (!selectedSector || !selectedSector.sub) return;
   historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText });
