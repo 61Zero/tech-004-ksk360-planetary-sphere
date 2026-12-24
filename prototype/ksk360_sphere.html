@@ -3,123 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>61Zero Tech-004 | Сфера KSK-360</title>
+<title>61Zero Tech-004 | Сфера KSK-360 и Фрактальный поиск</title>
 <style>
-  body { margin:0; background:#070b14; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
-  #hud { position:fixed; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; z-index:10; pointer-events:none; }
-  .badge { background:rgba(22,27,34,0.85); border:1px solid #30363d; padding:6px 12px; border-radius:20px; font-size:13px; color:#58a6ff; pointer-events:auto; }
-  button { background:#238636; color:#fff; border:none; padding:6px 12px; border-radius:16px; font-size:13px; cursor:pointer; pointer-events:auto; }
-  #panel { position:fixed; bottom:16px; left:16px; right:16px; background:rgba(22,27,34,0.95); border:1px solid #58a6ff; border-radius:14px; padding:14px; display:none; z-index:20; }
-  #panel h3 { margin:0 0 6px 0; color:#58a6ff; font-size:17px; }
-  #panel p { margin:0 0 10px 0; font-size:14px; line-height:1.4; color:#c9d1d9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#000000; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
+  #topBar { position:fixed; top:12px; left:12px; right:12px; z-index:15; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+  .search-box { pointer-events:auto; display:flex; align-items:center; background:rgba(12,18,32,0.9); border:1.5px solid #00f5d4; border-radius:24px; padding:6px 12px; box-shadow:0 0 18px rgba(0,245,212,0.28); }
+  .search-box input { flex:1; background:transparent; border:none; color:#fff; font-size:15px; outline:none; padding:4px 8px; }
+  .icon-btn { background:none; border:none; color:#00f5d4; font-size:18px; padding:4px 8px; cursor:pointer; }
+  .icon-btn.active { color:#f15bb5; }
+  .sub-hud { display:flex; justify-content:space-between; align-items:center; }
+  .badge { pointer-events:auto; background:rgba(12,16,28,0.85); border:1px solid #9b5de5; padding:5px 12px; border-radius:16px; font-size:12px; color:#d8dee9; }
+  .nav-btn { pointer-events:auto; background:linear-gradient(135deg,#00bbf9,#9b5de5); color:#fff; border:none; padding:5px 12px; border-radius:16px; font-size:12px; font-weight:bold; cursor:pointer; }
+  #panel { position:fixed; bottom:16px; left:14px; right:14px; background:rgba(10,12,24,0.95); border:1.5px solid #00f5d4; box-shadow:0 0 25px rgba(0,245,212,0.35); border-radius:16px; padding:15px; display:none; z-index:20; }
+  #panel h3 { margin:0 0 6px 0; color:#00f5d4; font-size:17px; }
+  #panel p { margin:0 0 12px 0; font-size:14px; line-height:1.4; color:#e2e8f0; }
   canvas { display:block; width:100vw; height:100vh; }
 </style>
 </head>
 <body>
-<div id="hud">
-  <div class="badge" id="levelTitle">Уровень 1: Планетарный контур KSK-360</div>
-  <button id="backBtn" style="display:none;" onclick="goBack()">← Назад</button>
+<div id="topBar">
+  <div class="search-box">
+    <span style="color:#00f5d4;font-size:16px;">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="Фрактальный поиск по планете 360..." oninput="filterSphere()">
+    <button class="icon-btn" id="micBtn" onclick="startVoice()" title="Голосовой поиск">&#127908;</button>
+    <button class="icon-btn" onclick="document.getElementById('camInput').click()" title="Поиск по камере">&#128247;</button>
+    <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCam(this)">
+  </div>
+  <div class="sub-hud">
+    <div class="badge" id="levelTitle">61Zero | Орбита KSK-360</div>
+    <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; Назад</button>
+  </div>
 </div>
+
 <canvas id="c"></canvas>
+
 <div id="panel">
   <h3 id="pTitle"></h3>
   <p id="pDesc"></p>
-  <button onclick="diveIn()" id="diveBtn">Погрузиться в сектор →</button>
-  <button onclick="closePanel()" style="background:#30363d; margin-left:6px;">Закрыть</button>
+  <button class="nav-btn" onclick="diveIn()" id="diveBtn">Погрузиться внутрь &#8594;</button>
+  <button class="nav-btn" onclick="closePanel()" style="background:#262b40; margin-left:8px;">Закрыть</button>
 </div>
+
 <script>
 const cvs = document.getElementById('c');
 const ctx = cvs.getContext('2d');
-let W, H, R;
+let W, H, R, OZONE_R, pulse = 0;
+
 function resize() {
   W = cvs.width = window.innerWidth;
   H = cvs.height = window.innerHeight;
-  R = Math.min(W, H) * 0.42;
+  R = Math.min(W, H) * 0.34;
+  OZONE_R = R * 1.26;
 }
 window.addEventListener('resize', resize);
 resize();
 
 const ROOT_SECTORS = [
-  { title: "ПРОДОВОЛЬСТВИЕ", desc: "Прямая планетарная логистика: зерно, мука, масло, вода без перекупщиков.", sub: [
+  { title: "ПРОДОВОЛЬСТВИЕ", tags: "зерно мука масло вода еда", desc: "Прямая планетарная логистика: зерно, мука, масло, вода без перекупщиков.", sub: [
     { title: "ЗЕРНО И МУКА", desc: "Прямые слоты от производителей и маршруты сухогрузов помощи." },
     { title: "МАСЛО И ВОДА", desc: "Контроль продовольственной безопасности регионов." },
     { title: "АГРО-РЕЗЕРВ", desc: "Глобальный баланс запасов и распределение в зоны нехватки." }
   ]},
-  { title: "АПТЕКА И МЕДИЦИНА", desc: "Поиск лекарств для граждан + закрытый верифицированный шлюз для клиник и науки.", sub: [
+  { title: "АПТЕКА И МЕДИЦИНА", tags: "лекарства врачи здоровье клиника", desc: "Поиск лекарств для граждан + закрытый верифицированный шлюз для клиник и науки.", sub: [
     { title: "НАРОДНАЯ АПТЕКА", desc: "Поиск жизненно важных препаратов с автопереводом инструкций." },
     { title: "СПЕЦ-КОНТУР", desc: "Криптографически верифицированный оборот для медцентров и НИИ." },
     { title: "ДОНОРЫ И ПОМОЩЬ", desc: "Экстренная координация врачей и гуманитарных бортов." }
   ]},
-  { title: "СОЦИАЛКА 2.0", desc: "Прямая опора многодетным семьям, людям с инвалидностью и пожилым.", sub: [
+  { title: "СОЦИАЛКА 2.0", tags: "семья помощь дети инвалиды фонд", desc: "Прямая опора многодетным семьям, людям с инвалидностью и пожилым.", sub: [
     { title: "ПОДДЕРЖКА СЕМЕЙ", desc: "Адресная помощь без бюрократии и посредников." },
     { title: "ДОСТУПНАЯ СРЕДА", desc: "Адаптивные технологии и реабилитация." },
     { title: "ФОНД ЦИВИЛИЗАЦИИ", desc: "Общественные ресурсы в управлении этического контура Прави." }
   ]},
-  { title: "ТЕХНИКА (ТЕХ-003)", desc: "Вторая жизнь устройств, обмен деталями и победа над скрытой арендой.", sub: [
+  { title: "ТЕХНИКА (ТЕХ-003)", tags: "ноутбук планшет android ремонт детали", desc: "Вторая жизнь устройств, обмен деталями и победа над скрытой арендой.", sub: [
     { title: "БАРАХОЛКА 2.0", desc: "Прямой обмен старыми ноутбуками, платами и инструментом." },
     { title: "ШЛЮЗ ANDROID", desc: "Подключение старых планшетов к локальному ИИ-кластеру." },
     { title: "МАСТЕРСКАЯ 61ZERO", desc: "Схемы и прошивки диагностики АКБ и плат (Tech-001, Tech-002)." }
   ]},
-  { title: "ПЕРЕВОДЧИК И СВЯЗЬ", desc: "Голосовой и текстовый мост на все языки мира с блокировкой криминала.", sub: [
+  { title: "ПЕРЕВОДЧИК И СВЯЗЬ", tags: "язык голос чат мессенджер щит", desc: "Голосовой и текстовый мост на все языки мира с блокировкой криминала.", sub: [
     { title: "ГОЛОС БЕЗ ГРАНИЦ", desc: "Мгновенный перевод речи между любыми устройствами." },
     { title: "ЩИТ ПРАВИ", desc: "Автоматическая блокировка наркоторговли, насилия и криминала." },
     { title: "ВЕРИФИКАЦИЯ ПРАВДЫ", desc: "Защита от подделок и дезинформации." }
   ]},
-  { title: "ВЕКТОР К ЗВЁЗДАМ", desc: "Образование, энергетика, ФРКС и выход человечества в космос.", sub: [
+  { title: "ВЕКТОР К ЗВЁЗДАМ", tags: "космос ракета плазма энергия фркс", desc: "Образование, энергетика, ФРКС и выход человечества в космос.", sub: [
     { title: "ЭНЕРГИЯ И ПЛАЗМА", desc: "Фрактальная реактивная камера сгорания и чистая энергетика." },
     { title: "НАУКА И РОБОТЫ", desc: "Открытые лаборатории и роботизированные стенды." },
     { title: "КОСМИЧЕСКИЙ МОСТ", desc: "Подготовка кадров и технологий для орбитальных станций." }
   ]},
-  { title: "ЭНЕРГИЯ И АКБ", desc: "Диагностика накопителей и защита от пожаров (Tech-001 / Tech-002).", sub: [
+  { title: "ЭНЕРГИЯ И АКБ", tags: "батарея аккумулятор пожар скутер плата", desc: "Диагностика накопителей и защита от пожаров (Tech-001 / Tech-002).", sub: [
     { title: "УЗИ БАТАРЕЙ", desc: "Импедансная спектроскопия ячеек без глубокого разряда." },
     { title: "РЕНТГЕН ПЛАТ", desc: "Раннее обнаружение предынфарктных утечек и микротрещин." }
   ]},
-  { title: "АРХИВ ЗНАНИЙ", desc: "Открытая книга цивилизации и память рода на локальных узлах.", sub: [
+  { title: "АРХИВ ЗНАНИЙ", tags: "книга каталог 214 наука цод", desc: "Открытая книга цивилизации и память рода на локальных узлах.", sub: [
     { title: "КАТАЛОГ 214", desc: "Полный реестр технологий Института тварности бытия." },
     { title: "АВТОНОМНЫЙ ЦОД", desc: "Хранение знаний на распределённых флеш-узлах." }
   ]}
 ];
 
-let currentList = ROOT_SECTORS;
+const DOTS = [];
+for (let latI = -14; latI <= 14; latI++) {
+  const lat = (latI / 14) * (Math.PI / 2);
+  const count = Math.max(8, Math.round(Math.cos(lat) * 52));
+  for (let i = 0; i < count; i++) {
+    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 1 });
+  }
+}
+for (let latI = -10; latI <= 10; latI++) {
+  const lat = (latI / 10) * (Math.PI / 2);
+  const count = Math.max(6, Math.round(Math.cos(lat) * 36));
+  for (let i = 0; i < count; i++) {
+    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 2 });
+  }
+}
+for (let latI = -5; latI <= 5; latI++) {
+  const lat = (latI / 5) * (Math.PI / 2);
+  const count = Math.max(4, Math.round(Math.cos(lat) * 16));
+  for (let i = 0; i < count; i++) {
+    DOTS.push({ lat, lon: (i / count) * Math.PI * 2, layer: 0 });
+  }
+}
+
+let baseList = ROOT_SECTORS;
+let activeList = ROOT_SECTORS;
 let historyStack = [];
 let scrollX = 0, scrollY = 0;
-let velX = 0.003, velY = 0.001;
+let velX = 0.0035, velY = 0.0012;
 let dragging = false, lastX = 0, lastY = 0, startX = 0, startY = 0;
 let selectedSector = null;
 let renderedNodes = [];
 
 const SLOTS = [];
-const rings = [-0.65, 0, 0.65];
-rings.forEach((lat, rIdx) => {
-  const count = rIdx === 1 ? 4 : 3;
+[-0.72, -0.24, 0.24, 0.72].forEach((lat, rIdx) => {
+  const count = (rIdx === 1 || rIdx === 2) ? 3 : 2;
   for (let i = 0; i < count; i++) {
-    const lon = ((i / count) - 0.5) * 1.9 + (rIdx % 2 ? 0.25 : 0);
-    SLOTS.push({ lat, lon, slotId: SLOTS.length });
+    const lon = ((i / count) - 0.5) * 1.7 + (rIdx % 2 ? 0.22 : -0.1);
+    SLOTS.push({ lat, lon });
   }
 });
 
 function getInfiniteItem(slotIdx, sx, sy) {
-  const stepX = Math.floor(sx / 0.65);
-  const stepY = Math.floor(sy / 0.65);
-  const virtualIndex = slotIdx + stepX * 3 + stepY * 5;
-  const len = currentList.length;
-  const wrapped = ((virtualIndex % len) + len) % len;
-  return currentList[wrapped];
+  if (!activeList.length) return { title: "НЕТ СОВПАДЕНИЙ", desc: "Попробуйте изменить поисковый запрос." };
+  const stepX = Math.floor(sx / 0.55);
+  const stepY = Math.floor(sy / 0.55);
+  const vIdx = slotIdx + stepX * 3 + stepY * 5;
+  const len = activeList.length;
+  return activeList[((vIdx % len) + len) % len];
 }
 
 function draw() {
-  ctx.clearRect(0, 0, W, H);
-  const cx = W / 2, cy = H / 2;
-  const grad = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, R*0.1, cx, cy, R);
-  grad.addColorStop(0, '#162447');
-  grad.addColorStop(1, '#070b14');
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.strokeStyle = '#1f6feb';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2 + 24;
+  pulse += 0.04;
 
   if (!dragging) {
     scrollX += velX;
@@ -128,21 +163,66 @@ function draw() {
     velY *= 0.96;
   }
 
-  const fracX = ((scrollX % 0.65) + 0.65) % 0.65 - 0.325;
-  const fracY = ((scrollY % 0.65) + 0.65) % 0.65 - 0.325;
+  const ozoneGrad = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, OZONE_R * 1.15);
+  ozoneGrad.addColorStop(0, 'rgba(0, 245, 212, 0.05)');
+  ozoneGrad.addColorStop(0.55, 'rgba(0, 187, 249, 0.22)');
+  ozoneGrad.addColorStop(0.82, 'rgba(155, 93, 229, 0.25)');
+  ozoneGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = ozoneGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, OZONE_R * 1.15, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(0, 245, 212, 0.25)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, OZONE_R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  const coreScale = 0.26 + Math.sin(pulse) * 0.015;
+  DOTS.forEach(d => {
+    const speed = d.layer === 0 ? -1.4 : (d.layer === 2 ? 0.7 : 1.0);
+    const rotLon = d.lon + scrollX * speed;
+    const rotLat = d.lat + scrollY * 0.65;
+    const x3 = Math.cos(rotLat) * Math.sin(rotLon);
+    const y3 = Math.sin(rotLat);
+    const z3 = Math.cos(rotLat) * Math.cos(rotLon);
+
+    const rad = d.layer === 0 ? R * coreScale : (d.layer === 2 ? OZONE_R : R);
+    const px = cx + rad * x3;
+    const py = cy + rad * y3;
+    const depth = (z3 + 1) * 0.5;
+
+    ctx.beginPath();
+    ctx.arc(px, py, d.layer === 0 ? (1.1 + depth * 1.3) : (0.9 + depth * 1.6), 0, Math.PI * 2);
+    if (d.layer === 0) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + depth * 0.75})`;
+    } else {
+      const mix = Math.max(0, Math.min(1, (y3 - x3 + 1.4) / 2.8));
+      const rCol = Math.round(0 + mix * 175);
+      const gCol = Math.round(245 - mix * 160);
+      const bCol = Math.round(212 + mix * 43);
+      const alpha = d.layer === 2 ? (0.1 + depth * 0.45) : (0.15 + depth * 0.85);
+      ctx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + alpha + ')';
+    }
+    ctx.fill();
+  });
+
+  const fracX = ((scrollX % 0.55) + 0.55) % 0.55 - 0.275;
+  const fracY = ((scrollY % 0.55) + 0.55) % 0.55 - 0.275;
   renderedNodes = [];
 
   SLOTS.forEach((slot, idx) => {
     const lon = slot.lon + fracX;
     const lat = slot.lat + fracY;
     const z = Math.cos(lat) * Math.cos(lon);
-    if (z <= 0.15) return;
+    if (z <= 0.18) return;
 
-    const x = cx + R * Math.cos(lat) * Math.sin(lon);
-    const y = cy + R * Math.sin(lat);
-    const scale = 0.55 + z * 0.55;
-    const bw = 138 * scale;
-    const bh = 46 * scale;
+    const x = cx + OZONE_R * 0.96 * Math.cos(lat) * Math.sin(lon);
+    const y = cy + OZONE_R * 0.96 * Math.sin(lat);
+    const scale = Math.pow(z, 1.35) * 1.12;
+    const bw = 146 * scale;
+    const bh = 42 * scale;
     const item = getInfiniteItem(idx, scrollX, scrollY);
     renderedNodes.push({ x, y, bw, bh, z, item });
   });
@@ -151,31 +231,68 @@ function draw() {
 
   renderedNodes.forEach(n => {
     ctx.save();
-    ctx.globalAlpha = Math.min(1, (n.z - 0.1) * 1.4);
-    ctx.fillStyle = n.z > 0.85 ? '#1f6feb' : '#161b22';
-    ctx.strokeStyle = n.z > 0.85 ? '#79c0ff' : '#30363d';
-    ctx.lineWidth = n.z > 0.85 ? 2 : 1;
+    ctx.globalAlpha = Math.min(0.96, (n.z - 0.15) * 1.3);
+    const isCenter = n.z > 0.86;
+    ctx.fillStyle = isCenter ? 'rgba(14, 28, 48, 0.9)' : 'rgba(8, 12, 22, 0.72)';
+    ctx.strokeStyle = isCenter ? '#00f5d4' : '#9b5de5';
+    ctx.lineWidth = isCenter ? 2 : 1;
     ctx.beginPath();
-    ctx.roundRect(n.x - n.bw/2, n.y - n.bh/2, n.bw, n.bh, 10);
+    ctx.roundRect(n.x - n.bw/2, n.y - n.bh/2, n.bw, n.bh, 11);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `bold ${Math.round(11 * (n.bw / 130))}px sans-serif`;
+
+    ctx.fillStyle = isCenter ? '#00f5d4' : '#ffffff';
+    ctx.font = 'bold ' + Math.max(8, Math.round(11.5 * (n.bw / 140))) + 'px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(n.item.title, n.x, n.y);
     ctx.restore();
   });
+
   requestAnimationFrame(draw);
+}
+function filterSphere() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { activeList = baseList; return; }
+  activeList = baseList.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.desc.toLowerCase().includes(q) ||
+    (item.tags && item.tags.includes(q))
+  );
+  scrollX = scrollY = 0;
+}
+
+function startVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("Голосовой ввод поддерживается в Chrome / Android браузере."); return; }
+  const rec = new SR();
+  rec.lang = 'ru-RU';
+  const btn = document.getElementById('micBtn');
+  btn.classList.add('active');
+  rec.onresult = e => {
+    document.getElementById('searchInput').value = e.results[0][0].transcript;
+    filterSphere();
+  };
+  rec.onend = () => btn.classList.remove('active');
+  rec.start();
+}
+
+function handleCam(input) {
+  if (input.files && input.files[0]) {
+    openSector({
+      title: "ВИЗУАЛЬНЫЙ СКАНЕР (КАМЕРА)",
+      desc: "Снимок принят в контур анализа KSK-360 (" + input.files[0].name + ")."
+    });
+  }
 }
 
 function onDown(x, y) { dragging = true; lastX = startX = x; lastY = startY = y; }
 function onMove(x, y) {
   if (!dragging) return;
-  const dx = (x - lastX) / R;
-  const dy = (y - lastY) / R;
+  const dx = (x - lastX) / OZONE_R;
+  const dy = (y - lastY) / OZONE_R;
   scrollX += dx; scrollY += dy;
-  velX = dx * 0.5; velY = dy * 0.5;
+  velX = dx * 0.55; velY = dy * 0.55;
   lastX = x; lastY = y;
 }
 function onUp(x, y) {
@@ -205,8 +322,9 @@ function openSector(item) {
 function closePanel() { document.getElementById('panel').style.display = 'none'; }
 function diveIn() {
   if (!selectedSector || !selectedSector.sub) return;
-  historyStack.push({ list: currentList, title: document.getElementById('levelTitle').innerText });
-  currentList = selectedSector.sub;
+  historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText });
+  baseList = activeList = selectedSector.sub;
+  document.getElementById('searchInput').value = '';
   document.getElementById('levelTitle').innerText = 'Контур: ' + selectedSector.title;
   document.getElementById('backBtn').style.display = 'inline-block';
   scrollX = scrollY = 0; closePanel();
@@ -214,7 +332,8 @@ function diveIn() {
 function goBack() {
   if (!historyStack.length) return;
   const prev = historyStack.pop();
-  currentList = prev.list;
+  baseList = activeList = prev.list;
+  document.getElementById('searchInput').value = '';
   document.getElementById('levelTitle').innerText = prev.title;
   if (!historyStack.length) document.getElementById('backBtn').style.display = 'none';
   scrollX = scrollY = 0; closePanel();
