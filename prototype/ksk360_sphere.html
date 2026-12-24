@@ -326,7 +326,17 @@ function handleCam(input) {
   }
 }
 
+function getPos(x, y) {
+  var rect = cvs.getBoundingClientRect();
+  return {
+    x: (x - rect.left) * (cvs.width / (rect.width || 1)),
+    y: (y - rect.top) * (cvs.height / (rect.height || 1))
+  };
+}
+
 function onDown(x, y) {
+  var p = getPos(x, y);
+  x = p.x; y = p.y;
   var cx = W / 2, cy = H / 2 + 28;
   var dist = Math.hypot(x - cx, y - cy);
   startX = lastX = x;
@@ -343,6 +353,8 @@ function onDown(x, y) {
 
 function onMove(x, y) {
   if (!dragMode) return;
+  var p = getPos(x, y);
+  x = p.x; y = p.y;
   var cx = W / 2, cy = H / 2 + 28;
   if (dragMode === 'ring') {
     var ang = Math.atan2(y - cy, x - cx);
@@ -363,6 +375,7 @@ function onMove(x, y) {
     lastY = y;
   }
 }
+
 function pointInPoly(px, py, poly) {
   var inside = false;
   for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -375,6 +388,8 @@ function pointInPoly(px, py, poly) {
 }
 
 function onUp(x, y) {
+  var p = getPos(x, y);
+  x = p.x; y = p.y;
   dragMode = null;
   if (Math.hypot(x - startX, y - startY) < 10) {
     for (var m = 0; m < renderedRingNodes.length; m++) {
@@ -398,6 +413,7 @@ function onUp(x, y) {
     }
   }
 }
+
 
 
 cvs.addEventListener('mousedown', function(e) { onDown(e.clientX, e.clientY); });
