@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>61Zero Tech-004 | Кристаллическая Сфера KSK-360</title>
+<title>61Zero Tech-004 | Планетарная Сфера KSK-360</title>
 <style>
   * { box-sizing: border-box; }
   body { margin:0; background:#030508; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
@@ -26,13 +26,13 @@
 </head>
 <body>
 <div id="topHud">
-  <div class="badge" id="levelTitle">61ZERO // KSK-360 CORE</div>
+  <div class="badge" id="levelTitle">61ZERO // ПЛАНЕТА KSK-360</div>
   <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; НАЗАД</button>
 </div>
 <div id="orbitSearch">
   <div class="arc-bar">
     <span style="color:#64b5f6;font-size:15px;">&#128269;</span>
-    <input type="text" id="searchInput" placeholder="Поиск сектора или слота..." oninput="filterSphere()">
+    <input type="text" id="searchInput" placeholder="Поиск по координатам 360..." oninput="filterSphere()">
     <button class="icon-btn" id="micBtn" onclick="startVoice()">&#127908;</button>
     <button class="icon-btn" onclick="document.getElementById('camInput').click()">&#128247;</button>
     <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCam(this)">
@@ -49,18 +49,17 @@
   <div id="addSlotForm">
     <input type="text" id="newSlotTitle" placeholder="Название магазина, товара или раздела...">
     <input type="text" id="newSlotDesc" placeholder="Описание (например: Зерно 50 т, Ремонт АКБ...)">
-    <button class="nav-btn" onclick="saveNewSlot()" style="width:100%; background:#00796b;">ВСТРОИТЬ В ПОВЕРХНОСТЬ ШАРА</button>
+    <button class="nav-btn" onclick="saveNewSlot()" style="width:100%; background:#00796b;">ВСТРОИТЬ В ПОВЕРХНОСТЬ ПЛАНЕТЫ</button>
   </div>
 </div>
 <script>
 var cvs = document.getElementById('c');
 var ctx = cvs.getContext('2d');
 var W, H, R;
-
 function resize() {
   W = cvs.width = window.innerWidth;
   H = cvs.height = window.innerHeight;
-  R = Math.min(W, H) * 0.42;
+  R = Math.min(W, H) * 0.43;
 }
 window.addEventListener('resize', resize);
 resize();
@@ -117,7 +116,7 @@ var ORBIT_MODES = [
 var baseList = ROOT_SECTORS;
 var activeList = ROOT_SECTORS;
 var historyStack = [];
-var rotLon = 0, rotLat = 0;
+var scrollLon = 0, scrollLat = 0;
 var velLon = 0, velLat = 0;
 var ringAngle = 0, ringVel = 0;
 var dragMode = null;
@@ -126,29 +125,37 @@ var selectedSector = null;
 var renderedNodes = [];
 var renderedRingNodes = [];
 
-var GOLDEN_ANGLE = 137.507764 * Math.PI / 180;
-var NUM_SLOTS = 24;
-
-function getInfiniteItem(virtualIdx) {
+function getInfiniteItem(col, row) {
   if (!activeList.length) return { title: "НЕТ СОВПАДЕНИЙ", desc: "Измените поисковый запрос." };
+  var vIdx = row * 3 + col;
   var len = activeList.length;
-  return activeList[((virtualIdx % len) + len) % len];
+  return activeList[((vIdx % len) + len) % len];
+}
+
+function projectSphere(lon, lat, cx, cy, rad) {
+  var clat = Math.cos(lat);
+  var z = clat * Math.cos(lon);
+  return {
+    x: cx + rad * clat * Math.sin(lon),
+    y: cy + rad * Math.sin(lat),
+    z: z
+  };
 }
 
 function draw() {
   ctx.fillStyle = '#030508';
   ctx.fillRect(0, 0, W, H);
   var cx = W / 2, cy = H / 2 + 28;
-  var ringOuter = R * 1.16;
+  var ringOuter = R * 1.15;
   var ringInner = R * 1.02;
 
   if (!dragMode) {
-    rotLon += velLon;
-    rotLat += velLat;
+    scrollLon += velLon;
+    scrollLat += velLat;
     ringAngle += ringVel;
-    velLon *= 0.93;
-    velLat *= 0.93;
-    ringVel *= 0.93;
+    velLon *= 0.92;
+    velLat *= 0.92;
+    ringVel *= 0.92;
   }
 
   ctx.save();
@@ -191,10 +198,10 @@ function draw() {
   }
   ctx.restore();
 
-  var sphereGrad = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.05, cx, cy, R);
-  sphereGrad.addColorStop(0, '#13274a');
-  sphereGrad.addColorStop(0.6, '#081021');
-  sphereGrad.addColorStop(1, '#02040a');
+  var sphereGrad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.05, cx, cy, R);
+  sphereGrad.addColorStop(0, '#122647');
+  sphereGrad.addColorStop(0.7, '#071021');
+  sphereGrad.addColorStop(1, '#02050c');
   ctx.fillStyle = sphereGrad;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -202,74 +209,78 @@ function draw() {
   ctx.strokeStyle = '#00f5d4';
   ctx.lineWidth = 2;
   ctx.stroke();
+
   ctx.save();
   ctx.beginPath();
-  ctx.arc(cx, cy, R - 2, 0, Math.PI * 2);
+  ctx.arc(cx, cy, R - 1, 0, Math.PI * 2);
   ctx.clip();
 
   renderedNodes = [];
-  var shiftIndex = Math.round((rotLon + rotLat) * 2.5);
+  var dLon = 0.52;
+  var dLat = 0.30;
+  var gap = 0.022;
 
-  for (var i = 0; i < NUM_SLOTS; i++) {
-    var y0 = 1 - (i / (NUM_SLOTS - 1)) * 2;
-    var radiusAtY = Math.sqrt(Math.max(0, 1 - y0 * y0));
-    var theta = GOLDEN_ANGLE * i + rotLon;
+  var startCol = Math.floor((-1.65 - scrollLon) / dLon);
+  var endCol = Math.ceil((1.65 - scrollLon) / dLon);
+  var startRow = Math.floor((-1.65 - scrollLat) / dLat);
+  var endRow = Math.ceil((1.65 - scrollLat) / dLat);
 
-    var x1 = Math.cos(theta) * radiusAtY;
-    var y1 = y0;
-    var z1 = Math.sin(theta) * radiusAtY;
+  for (var r = startRow; r <= endRow; r++) {
+    for (var c = startCol; c <= endCol; c++) {
+      var lon1 = scrollLon + c * dLon + gap;
+      var lon2 = scrollLon + (c + 1) * dLon - gap;
+      var lat1 = scrollLat + r * dLat + gap;
+      var lat2 = scrollLat + (r + 1) * dLat - gap;
 
-    var cosA = Math.cos(rotLat);
-    var sinA = Math.sin(rotLat);
-    var y2 = y1 * cosA - z1 * sinA;
-    var z2 = y1 * sinA + z1 * cosA;
-    var x2 = x1;
+      var midLon = (lon1 + lon2) * 0.5;
+      var midLat = (lat1 + lat2) * 0.5;
+      if (Math.abs(midLon) > 1.55 || Math.abs(midLat) > 1.55) continue;
 
-    if (z2 <= 0.08) continue;
+      var centerP = projectSphere(midLon, midLat, cx, cy, R);
+      if (centerP.z <= 0.06) continue;
 
-    var sx = cx + R * 0.94 * x2;
-    var sy = cy + R * 0.94 * y2;
+      var p1 = projectSphere(lon1, lat1, cx, cy, R);
+      var p2 = projectSphere(lon2, lat1, cx, cy, R);
+      var p3 = projectSphere(lon2, lat2, cx, cy, R);
+      var p4 = projectSphere(lon1, lat2, cx, cy, R);
 
-    var perspective = Math.pow(z2, 1.25);
-    var bw = (48 + perspective * 96);
-    var bh = (18 + perspective * 30);
-    var item = getInfiniteItem(i + shiftIndex);
+      var isCenter = centerP.z > 0.88;
+      var item = getInfiniteItem(c, r);
 
-    renderedNodes.push({ x: sx, y: sy, bw: bw, bh: bh, z: z2, item: item });
-  }
+      var bw = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      var bh = Math.hypot(p4.x - p1.x, p4.y - p1.y);
+      renderedNodes.push({ x: centerP.x, y: centerP.y, bw: bw, bh: bh, z: centerP.z, item: item });
 
-  renderedNodes.sort(function(a, b) { return a.z - b.z; });
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, centerP.z * 1.35);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.lineTo(p4.x, p4.y);
+      ctx.closePath();
 
-  for (var j = 0; j < renderedNodes.length; j++) {
-    var n = renderedNodes[j];
-    var isCenter = n.z > 0.86;
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, n.z * 1.3);
+      ctx.fillStyle = isCenter ? '#0e4275' : '#0a172e';
+      ctx.fill();
+      ctx.lineWidth = isCenter ? 2.2 : 1;
+      ctx.strokeStyle = isCenter ? '#00f5d4' : '#1e90ff';
+      ctx.stroke();
 
-    var w = n.bw, h = n.bh, cut = h * 0.28;
-    ctx.beginPath();
-    ctx.moveTo(n.x - w/2 + cut, n.y - h/2);
-    ctx.lineTo(n.x + w/2 - cut, n.y - h/2);
-    ctx.lineTo(n.x + w/2, n.y);
-    ctx.lineTo(n.x + w/2 - cut, n.y + h/2);
-    ctx.lineTo(n.x - w/2 + cut, n.y + h/2);
-    ctx.lineTo(n.x - w/2, n.y);
-    ctx.closePath();
-
-    ctx.fillStyle = isCenter ? '#0d3b66' : '#0b1528';
-    ctx.fill();
-    ctx.lineWidth = isCenter ? 2.2 : 1;
-    ctx.strokeStyle = isCenter ? '#00f5d4' : '#1e90ff';
-    ctx.stroke();
-
-    if (w > 54) {
-      ctx.fillStyle = isCenter ? '#00f5d4' : '#cfd8dc';
-      ctx.font = 'bold ' + Math.max(8, Math.round(7.5 + n.z * 4.5)) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(n.item.title, n.x, n.y);
+      var squashX = Math.max(0.15, Math.cos(midLon));
+      var squashY = Math.max(0.15, Math.cos(midLat));
+      if (bw > 22 && bh > 10) {
+        ctx.translate(centerP.x, centerP.y);
+        ctx.scale(squashX, squashY);
+        ctx.fillStyle = isCenter ? '#00f5d4' : '#e2e8f0';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        var title = item.title;
+        if (title.length > 13) title = title.slice(0, 12) + '.';
+        ctx.fillText(title, 0, 0);
+      }
+      ctx.restore();
     }
-    ctx.restore();
   }
   ctx.restore();
 
@@ -302,7 +313,7 @@ function startVoice() {
 
 function handleCam(input) {
   if (input.files && input.files[0]) {
-    openSector({ title: "ВИЗУАЛЬНЫЙ СКАНЕР", desc: "Кадр принят в резонансный контур KSK-360 (" + input.files[0].name + ")." });
+    openSector({ title: "ВИЗУАЛЬНЫЙ СКАНЕР", desc: "Кадр принят в контур KSK-360 (" + input.files[0].name + ")." });
   }
 }
 
@@ -311,11 +322,13 @@ function onDown(x, y) {
   var dist = Math.hypot(x - cx, y - cy);
   startX = lastX = x;
   startY = lastY = y;
-  if (dist > R && dist <= R * 1.25) {
+  if (dist > R && dist <= R * 1.22) {
     dragMode = 'ring';
     lastAngle = Math.atan2(y - cy, x - cx);
-  } else {
+  } else if (dist <= R) {
     dragMode = 'sphere';
+  } else {
+    dragMode = null;
   }
 }
 
@@ -325,21 +338,22 @@ function onMove(x, y) {
   if (dragMode === 'ring') {
     var ang = Math.atan2(y - cy, x - cx);
     var dAng = ang - lastAngle;
+    if (dAng > Math.PI) dAng -= Math.PI * 2;
+    if (dAng < -Math.PI) dAng += Math.PI * 2;
     ringAngle += dAng;
     ringVel = dAng * 0.6;
     lastAngle = ang;
-  } else {
+  } else if (dragMode === 'sphere') {
     var dx = (x - lastX) / R;
     var dy = (y - lastY) / R;
-    rotLon += dx * 1.4;
-    rotLat += dy * 1.4;
-    velLon = dx * 0.7;
-    velLat = dy * 0.7;
+    scrollLon += dx * 1.5;
+    scrollLat += dy * 1.5;
+    velLon = dx * 0.65;
+    velLat = dy * 0.65;
     lastX = x;
     lastY = y;
   }
 }
-
 function onUp(x, y) {
   dragMode = null;
   if (Math.hypot(x - startX, y - startY) < 10) {
@@ -364,6 +378,7 @@ function onUp(x, y) {
     }
   }
 }
+
 cvs.addEventListener('mousedown', function(e) { onDown(e.clientX, e.clientY); });
 window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY); });
 window.addEventListener('mouseup', function(e) { onUp(e.clientX, e.clientY); });
