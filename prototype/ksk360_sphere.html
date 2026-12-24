@@ -247,9 +247,9 @@ function draw() {
       var isCenter = centerP.z > 0.88;
       var item = getInfiniteItem(c, r);
 
-      var bw = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+            var bw = Math.hypot(p2.x - p1.x, p2.y - p1.y);
       var bh = Math.hypot(p4.x - p1.x, p4.y - p1.y);
-      renderedNodes.push({ x: centerP.x, y: centerP.y, bw: bw, bh: bh, z: centerP.z, item: item });
+      renderedNodes.push({ poly: [p1, p2, p3, p4], z: centerP.z, item: item });
 
       ctx.save();
       ctx.globalAlpha = Math.min(1, centerP.z * 1.35);
@@ -266,20 +266,29 @@ function draw() {
       ctx.strokeStyle = isCenter ? '#00f5d4' : '#1e90ff';
       ctx.stroke();
 
-      var squashX = Math.max(0.15, Math.cos(midLon));
-      var squashY = Math.max(0.15, Math.cos(midLat));
-      if (bw > 22 && bh > 10) {
+      var squashX = Math.max(0.18, Math.cos(midLon));
+      var squashY = Math.max(0.18, Math.cos(midLat));
+      if (bw > 24 && bh > 12) {
         ctx.translate(centerP.x, centerP.y);
         ctx.scale(squashX, squashY);
         ctx.fillStyle = isCenter ? '#00f5d4' : '#e2e8f0';
-        ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        var title = item.title;
-        if (title.length > 13) title = title.slice(0, 12) + '.';
-        ctx.fillText(title, 0, 0);
+        var words = item.title.split(' ');
+        if (words.length >= 2 && item.title.length > 11) {
+          var mid = Math.ceil(words.length / 2);
+          var line1 = words.slice(0, mid).join(' ');
+          var line2 = words.slice(mid).join(' ');
+          ctx.font = 'bold 9.5px sans-serif';
+          ctx.fillText(line1, 0, -6);
+          ctx.fillText(line2, 0, 6);
+        } else {
+          ctx.font = 'bold 10.5px sans-serif';
+          ctx.fillText(item.title, 0, 0);
+        }
       }
       ctx.restore();
+
     }
   }
   ctx.restore();
@@ -354,6 +363,17 @@ function onMove(x, y) {
     lastY = y;
   }
 }
+function pointInPoly(px, py, poly) {
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var xi = poly[i].x, yi = poly[i].y;
+    var xj = poly[j].x, yj = poly[j].y;
+    var intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
 function onUp(x, y) {
   dragMode = null;
   if (Math.hypot(x - startX, y - startY) < 10) {
@@ -371,13 +391,14 @@ function onUp(x, y) {
     }
     for (var i = renderedNodes.length - 1; i >= 0; i--) {
       var n = renderedNodes[i];
-      if (Math.abs(x - n.x) <= n.bw/2 && Math.abs(y - n.y) <= n.bh/2) {
+      if (pointInPoly(x, y, n.poly)) {
         openSector(n.item);
         break;
       }
     }
   }
 }
+
 
 cvs.addEventListener('mousedown', function(e) { onDown(e.clientX, e.clientY); });
 window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY); });
