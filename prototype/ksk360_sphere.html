@@ -5,294 +5,337 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>61Zero Tech-004 | Планетарная Сфера KSK-360</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; background:#030508; color:#e6edf3; font-family:sans-serif; overflow:hidden; touch-action:none; }
-  #topHud { position:fixed; top:10px; left:12px; right:12px; z-index:15; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
-  .badge { pointer-events:auto; background:#0b1320; border:1px solid #1e90ff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:bold; color:#64b5f6; }
-  .nav-btn { pointer-events:auto; background:#1565c0; color:#fff; border:1px solid #42a5f5; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:bold; cursor:pointer; }
-  #orbitSearch { position:fixed; top:46px; left:50%; transform:translateX(-50%); width:94%; max-width:440px; z-index:16; pointer-events:auto; }
-  .arc-bar { display:flex; align-items:center; background:#0a101d; border:1.5px solid #1e90ff; border-radius:8px; padding:5px 10px; }
-  .arc-bar input { flex:1; background:transparent; border:none; color:#fff; font-size:14px; outline:none; padding:4px 6px; }
-  .icon-btn { background:none; border:none; color:#64b5f6; font-size:17px; padding:3px 6px; cursor:pointer; }
-  .icon-btn.active { color:#ff5252; }
-  #panel { position:fixed; bottom:12px; left:12px; right:12px; background:#0b1221; border:1.5px solid #1e90ff; border-radius:10px; padding:14px; display:none; z-index:25; max-height:70vh; overflow-y:auto; }
-  #panel h3 { margin:0 0 6px 0; color:#64b5f6; font-size:16px; text-transform:uppercase; }
-  #panel p { margin:0 0 10px 0; font-size:13px; line-height:1.45; color:#cfd8dc; }
-  #addSlotForm { display:none; margin-top:10px; border-top:1px solid #1e3a5f; padding-top:10px; }
-  #addSlotForm input { width:100%; background:#050912; border:1px solid #2962ff; color:#fff; padding:8px; border-radius:6px; margin-bottom:8px; font-size:13px; }
-  #pLink { display:none; color:#4fc3f7; font-size:13px; text-decoration:underline; margin-bottom:10px; }
-  canvas { display:block; width:100vw; height:100vh; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #030508; color: #e6edf3; font-family: 'Courier New', monospace, sans-serif; overflow: hidden; touch-action: none; }
+  #topHud { position: fixed; top: 8px; left: 48px; right: 48px; z-index: 15; display: flex; justify-content: space-between; align-items: center; pointer-events: none; gap: 6px; }
+  .badge { pointer-events: auto; background: rgba(11, 19, 32, 0.9); border: 1px solid #1e90ff; padding: 5px 10px; border-radius: 4px; font-size: 11px; color: #00f5d4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn { pointer-events: auto; background: #1565c0; color: #fff; border: 1px solid #42a5f5; padding: 5px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; font-family: inherit; }
+  #orbitSearch { position: fixed; top: 40px; left: 50%; transform: translateX(-50%); width: calc(100% - 96px); max-width: 440px; z-index: 15; }
+  .arc-bar { display: flex; align-items: center; background: rgba(10, 16, 29, 0.92); border: 1px solid #1e90ff; border-radius: 6px; padding: 3px 8px; }
+  .arc-input { flex: 1; background: transparent; border: none; color: #fff; font-size: 13px; outline: none; padding: 4px; font-family: inherit; min-width: 0; }
+  .icon-btn { background: none; border: none; color: #64b5f6; font-size: 15px; padding: 3px 5px; cursor: pointer; }
+  .icon-btn.active { color: #ff5252; }
+  .corner-tri { position: fixed; width: 44px; height: 44px; z-index: 20; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #00f5d4; user-select: none; }
+  #triTL { top: 0; left: 0; background: linear-gradient(135deg, rgba(30,144,255,0.35) 50%, transparent 50%); border-top: 1px solid #1e90ff; border-left: 1px solid #1e90ff; padding: 0 14px 14px 0; }
+  #triTR { top: 0; right: 0; background: linear-gradient(225deg, rgba(30,144,255,0.35) 50%, transparent 50%); border-top: 1px solid #1e90ff; border-right: 1px solid #1e90ff; padding: 0 0 14px 14px; }
+  #triBL { bottom: 0; left: 0; background: linear-gradient(45deg, rgba(0,245,212,0.28) 50%, transparent 50%); border-bottom: 1px solid #00f5d4; border-left: 1px solid #00f5d4; padding: 14px 14px 0 0; }
+  #triBR { bottom: 0; right: 0; background: linear-gradient(315deg, rgba(0,245,212,0.28) 50%, transparent 50%); border-bottom: 1px solid #00f5d4; border-right: 1px solid #00f5d4; padding: 14px 0 0 14px; }
+  .modal-panel { display: none; position: fixed; bottom: 46px; left: 12px; right: 12px; max-width: 500px; margin: 0 auto; background: rgba(11, 18, 33, 0.96); border: 1.5px solid #1e90ff; border-radius: 8px; padding: 12px; z-index: 25; }
+  .modal-panel h3 { margin: 0 0 6px 0; color: #00f5d4; font-size: 14px; text-transform: uppercase; }
+  .modal-panel p { margin: 0 0 10px 0; font-size: 12px; line-height: 1.4; color: #cfd8dc; }
+  .sys-input { width: 100%; background: #050912; border: 1px solid #2962ff; color: #fff; padding: 7px; border-radius: 4px; margin-bottom: 8px; font-family: inherit; font-size: 13px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pLink { display: none; color: #4fc3f7; font-size: 12px; text-decoration: underline; margin-bottom: 8px; }
+  #handPad { width: 100%; height: 110px; background: #04070e; border: 1px dashed #00f5d4; border-radius: 4px; display: block; margin-bottom: 8px; touch-action: none; }
+  #miniPlayer { display: none; position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); background: rgba(9, 19, 38, 0.95); border: 1px solid #00f5d4; border-radius: 6px; padding: 4px 10px; z-index: 22; font-size: 11px; align-items: center; gap: 8px; }
+  canvas#c { display: block; width: 100vw; height: 100vh; }
 </style>
 </head>
 <body>
-<div id="topHud">
-  <div class="badge" id="levelTitle">61ZERO // ПЛАНЕТА KSK-360</div>
-  <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; НАЗАД</button>
-</div>
-<div id="orbitSearch">
-  <div class="arc-bar">
-    <span style="color:#64b5f6;font-size:15px;">&#128269;</span>
-    <input type="text" id="searchInput" placeholder="Поиск по координатам 360..." oninput="filterSphere()">
-    <button class="icon-btn" id="micBtn" onclick="startVoice()">&#127908;</button>
-    <button class="icon-btn" onclick="document.getElementById('camInput').click()">&#128247;</button>
-    <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCam(this)">
+  <div id="triTL" class="corner-tri" data-idx="0">T1</div>
+  <div id="triTR" class="corner-tri" data-idx="1">T2</div>
+  <div id="triBL" class="corner-tri" data-idx="2">T3</div>
+  <div id="triBR" class="corner-tri" data-idx="3">T4</div>
+  <div id="topHud">
+    <div class="badge" id="levelTitle">61ZERO // ПЛАНЕТА KSK-360</div>
+    <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592; НАЗАД</button>
   </div>
-</div>
-<canvas id="c"></canvas>
-<div id="panel">
-  <h3 id="pTitle"></h3>
-  <p id="pDesc"></p>
-  <a id="pLink" href="#" target="_blank">Открыть внешний шлюз &#8599;</a><br>
-  <button class="nav-btn" onclick="diveIn()" id="diveBtn">ОТКРЫТЬ КОНТУР &#8594;</button>
-  <button class="nav-btn" onclick="toggleAddForm()" id="addBtn" style="background:#00695c; border-color:#26a69a; margin-left:6px;">+ ДОБАВИТЬ СЛОТ</button>
-  <button class="nav-btn" onclick="closePanel()" style="background:#263238; border-color:#455a64; margin-left:6px;">ЗАКРЫТЬ</button>
-  <div id="addSlotForm">
-    <input type="text" id="newSlotTitle" placeholder="Название магазина, товара или раздела...">
-    <input type="text" id="newSlotDesc" placeholder="Описание (например: Зерно 50 т, Ремонт АКБ...)">
-    <button class="nav-btn" onclick="saveNewSlot()" style="width:100%; background:#00796b;">ВСТРОИТЬ В ПОВЕРХНОСТЬ ПЛАНЕТЫ</button>
+  <div id="orbitSearch">
+    <div class="arc-bar">
+      <span style="color:#64b5f6;font-size:13px;">&#128269;</span>
+      <input type="text" id="searchInput" class="arc-input" placeholder="Координаты 360 / фильтр..." oninput="filterSphere()">
+      <button class="icon-btn" id="micBtn" onclick="startVoice('searchInput')">&#127908;</button>
+      <button class="icon-btn" onclick="document.getElementById('camInput').click()">&#128247;</button>
+      <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCam(this)">
+    </div>
   </div>
-</div>
+  <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" onchange="loadAudioTrack(this)">
+  <input type="file" id="memFileInput" accept=".json,application/json" style="display:none;" onchange="importMemoryFile(this)">
+  <div id="miniPlayer">
+    <span id="trackName" style="color:#00f5d4;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ТРЕК</span>
+    <button class="nav-btn" style="padding:2px 6px;" onclick="togglePlay()">&#9654;/&#10074;&#10074;</button>
+    <button class="nav-btn" style="padding:2px 6px;background:#b71c1c;" onclick="closePlayer()">&#10005;</button>
+    <audio id="sysAudio"></audio>
+  </div>
+  <canvas id="c"></canvas>
+  <div id="panel" class="modal-panel">
+    <h3 id="pTitle"></h3>
+    <p id="pDesc"></p>
+    <a id="pLink" href="#" target="_blank">&#8599; ОТКРЫТЬ ВНЕШНИЙ ШЛЮЗ / ПОДПРОГРАММУ</a>
+    <div class="btn-row">
+      <button class="nav-btn" id="diveBtn" onclick="diveIn()">РАСКРЫТЬ ВГЛУБЬ &#8594;</button>
+      <button class="nav-btn" style="background:#00695c;border-color:#26a69a;" onclick="toggleAddForm()">+ ВПАЯТЬ СЛОТ</button>
+      <button class="nav-btn" style="background:#263238;border-color:#455a64;" onclick="closePanel()">ЗАКРЫТЬ</button>
+    </div>
+    <div id="addSlotForm" style="display:none;margin-top:10px;border-top:1px solid #1e3a5f;padding-top:8px;">
+      <input type="text" id="newSlotTitle" class="sys-input" placeholder="Название узла или подпрограммы...">
+      <input type="text" id="newSlotDesc" class="sys-input" placeholder="Описание / назначение...">
+      <input type="text" id="newSlotUrl" class="sys-input" placeholder="Ссылка https://... (необязательно)">
+      <button class="nav-btn" style="width:100%;background:#00796b;" onclick="saveNewSlot()">ЗАПИСАТЬ В ПАМЯТЬ KSK-360</button>
+    </div>
+  </div>
+  <div id="webSearchPanel" class="modal-panel">
+    <h3 id="wsTitle">ПОИСКОВЫЙ ШЛЮЗ</h3>
+    <div class="arc-bar" style="margin-bottom:8px;">
+      <input type="text" id="wsQuery" class="arc-input" placeholder="Введите или нарисуйте запрос...">
+      <button class="icon-btn" onclick="startVoice('wsQuery')">&#127908;</button>
+      <button class="icon-btn" onclick="document.getElementById('camInput').click()">&#128247;</button>
+      <button class="icon-btn" onclick="toggleHandPad()">&#9998;</button>
+    </div>
+    <div id="handPadWrap" style="display:none;">
+      <div style="font-size:10px;color:#64b5f6;margin-bottom:4px;">СХЕМАТИЧНЫЙ ВВОД (РИСУЙТЕ ЦИФРЫ / СИМВОЛЫ ПАЛЬЦЕМ):</div>
+      <canvas id="handPad" width="320" height="110"></canvas>
+      <div class="btn-row" style="margin-bottom:8px;">
+        <button class="nav-btn" style="background:#00695c;" onclick="recognizeStroke()">РАСПОЗНАТЬ ЗНАК</button>
+        <button class="nav-btn" style="background:#37474f;" onclick="clearHandPad()">ОЧИСТИТЬ ПОЛЕ</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="nav-btn" style="flex:1;background:#1565c0;" onclick="execWebSearch('google')">НАЙТИ В GOOGLE</button>
+      <button class="nav-btn" style="flex:1;background:#c62828;" onclick="execWebSearch('yandex')">НАЙТИ В ЯНДЕКС</button>
+      <button class="nav-btn" style="background:#263238;" onclick="closeAllModals()">&#10005;</button>
+    </div>
+  </div>
+  <div id="sysToolPanel" class="modal-panel">
+    <h3 id="sysToolTitle">МОДУЛЬ ТЕЛЕФОНА</h3>
+    <p id="sysToolDesc"></p>
+    <div id="recControls" style="display:none;" class="btn-row">
+      <button class="nav-btn" id="recStartBtn" style="background:#c62828;" onclick="startAudioRec()">&#9679; НАЧАТЬ ЗАПИСЬ</button>
+      <button class="nav-btn" id="recStopBtn" style="background:#2e7d32;display:none;" onclick="stopAudioRec()">&#9632; СОХРАНИТЬ ФАЙЛ</button>
+      <a id="recDownloadLink" style="display:none;color:#00f5d4;font-size:12px;padding:6px;" download="ksk360_rec.webm">&#8595; СКАЧАТЬ ЗАПИСЬ</a>
+    </div>
+    <div id="memControls" style="display:none;" class="btn-row">
+      <button class="nav-btn" style="background:#00695c;" onclick="exportMemoryFile()">&#8593; ВЫГРУЗИТЬ ПАМЯТЬ (.JSON)</button>
+      <button class="nav-btn" style="background:#1565c0;" onclick="document.getElementById('memFileInput').click()">&#8595; ПОДКЛЮЧИТЬ ПАМЯТЬ</button>
+      <button class="nav-btn" style="background:#b71c1c;" onclick="resetCustomMemory()">СБРОС КЭША</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="nav-btn" style="background:#263238;" onclick="closeAllModals()">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+  <div id="triConfigPanel" class="modal-panel">
+    <h3 id="triConfigTitle">НАСТРОЙКА УГЛОВОЙ КЛАВИШИ</h3>
+    <input type="text" id="triLabelInput" class="sys-input" maxlength="4" placeholder="Краткая метка (до 4 букв, напр. ФОН)">
+    <select id="triActionSelect" class="sys-input">
+      <option value="url">Открыть ссылку / подпрограмму (URL)</option>
+      <option value="torch">Вкл/Выкл Фонарик телефона</option>
+      <option value="google">Открыть панель поиска Google / Яндекс</option>
+      <option value="dictaphone">Открыть Диктофон</option>
+      <option value="player">Открыть Аудиоплеер</option>
+      <option value="memory">Управление Памятью 61Zero</option>
+    </select>
+    <input type="text" id="triUrlInput" class="sys-input" placeholder="Ссылка https://... (если выбран режим URL)">
+    <div class="btn-row">
+      <button class="nav-btn" style="flex:1;background:#00796b;" onclick="saveTriConfig()">СОХРАНИТЬ КЛАВИШУ</button>
+      <button class="nav-btn" style="background:#263238;" onclick="closeAllModals()">ОТМЕНА</button>
+    </div>
+  </div>
 <script>
-var cvs = document.getElementById('c');
-var ctx = cvs.getContext('2d');
-var W, H, R;
-function resize() {
-  W = cvs.width = window.innerWidth;
-  H = cvs.height = window.innerHeight;
-  R = Math.min(W, H) * 0.43;
+var cvs = document.getElementById('c'), ctx = cvs.getContext('2d'), W, H, R;
+function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; R = Math.min(W, H) * 0.41; }
+window.addEventListener('resize', resize); resize();
+
+var ROOT_SECTORS = new Array(
+  { title: "ИГРЫ И СИМУЛЯТОРЫ", tags: "игры шутеры гонки песочницы", desc: "Глобальный игровой хаб: жанры, симуляторы и подпрограммы.", sub: new Array(
+    { title: "ТАКТИКА И ШУТЕРЫ", desc: "Командные бои и тренировка реакции.", sub: new Array(
+      { title: "СТРЕЛЬБИЩЕ 3D", desc: "Тренировка точности и баллистики.", link: "https://yandex.ru/games" },
+      { title: "ТАКТИЧЕСКИЙ ШТАБ", desc: "Планирование операций и карты.", link: "https://store.steampowered.com" }
+    )},
+    { title: "СИМУЛЯТОРЫ ТЕХНИКИ", desc: "Авиация, флот, авто и конструкторы.", sub: new Array(
+      { title: "МОРСКОЙ СИМУЛЯТОР", desc: "Управление судами и навигация.", link: "https://yandex.ru/games" },
+      { title: "КОНСТРУКТОР УЗЛОВ", desc: "Сборка механизмов и физика.", link: "https://yandex.ru/games" }
+    )},
+    { title: "ШАХМАТЫ И ЛОГИКА", desc: "Интеллектуальные партии и стратегии.", link: "https://lichess.org" }
+  )},
+  { title: "СОЦСФЕРА: БОЛЬНИЦА", tags: "больница врач поликлиника запись медицина", desc: "Медицинский контур: запись к врачу и отделения.", sub: new Array(
+    { title: "ЗАПИСЬ К ВРАЧУ", desc: "Электронная регистратура и талоны.", link: "https://www.gosuslugi.ru" },
+    { title: "ОТДЕЛЕНИЯ И УЗИ", desc: "Терапия, хирургия, диагностика." },
+    { title: "СКОРАЯ ПОМОЩЬ 112", desc: "Памятка первой помощи и экстренные номера." }
+  )},
+  { title: "СОЦСФЕРА: ШКОЛА", tags: "школа учеба уроки учебники расписание", desc: "Образовательный контур: школьная программа 1–11 класс.", sub: new Array(
+    { title: "ФИЗИКА И МАТЕМАТИКА", desc: "Формулы, задачи, разборы тем без воды." },
+    { title: "ЭЛЕКТРОННЫЙ ДНЕВНИК", desc: "Расписание, оценки и домашние задания.", link: "https://myschool.edu.ru" },
+    { title: "БИБЛИОТЕКА УЧЕБНИКОВ", desc: "Учебники, энциклопедии и научные труды." }
+  )},
+  { title: "ЛОДОЧНЫЙ СПОРТ", tags: "лодочный спорт вода гребля катер байдарка река", desc: "Водный контур: акватория, гребной и парусный спорт.", sub: new Array(
+    { title: "КАРТА АКВАТОРИИ", desc: "Лоции, глубины, течения и безопасные маршруты." },
+    { title: "ЛОДКИ И МОТОРЫ", desc: "Байдарки, каноэ, моторы, спасжилеты и ТО." },
+    { title: "ТРЕНИРОВКИ НА ВОДЕ", desc: "График заездов, нормативы и секции гребли." }
+  )},
+  { title: "МАГАЗИНЫ И СНАБЖЕНИЕ", tags: "магазины покупки продукты товары инструменты", desc: "Единый каталог торговых точек и прямых поставщиков.", sub: new Array(
+    { title: "ПРОДУКТОВЫЕ БАЗЫ", desc: "Прямые поставки зерна, муки, масла, овощей и воды." },
+    { title: "ХОЗТОВАРЫ И ИНСТРУМЕНТ", desc: "Крепёж, электроинструмент, расходники." },
+    { title: "РАДИОДЕТАЛИ И АКБ", desc: "Компоненты, аккумуляторы, кабели и пайка." }
+  )},
+  { title: "АПТЕКА И ЛЕКАРСТВА", tags: "аптека лекарства препараты аналоги", desc: "Народная аптека: поиск препаратов и аналогов.", sub: new Array(
+    { title: "ПОИСК ПО ВЕЩЕСТВУ", desc: "Подбор доступных аналогов без переплаты.", link: "https://aptekamos.ru" },
+    { title: "ДОМАШНЯЯ АПТЕЧКА", desc: "Контроль сроков годности и базовый состав." }
+  )},
+  { title: "МАСТЕРСКАЯ 61ZERO", tags: "61zero мастерская ремонт акб рентген платы", desc: "Инженерные разработки лаборатории 61Zero.", sub: new Array(
+    { title: "УЗИ БАТАРЕЙ TECH-001", desc: "Акустическая диагностика литий-ионных ячеек." },
+    { title: "РЕНТГЕН ПЛАТ TECH-002", desc: "Дефектоскопия скрытых дорожек и пайки." },
+    { title: "РЕПОЗИТОРИЙ GITHUB", desc: "Исходный код архитектуры KSK-360.", link: "https://github.com/61Zero" }
+  )},
+  { title: "КАТАЛОГИЗАТОР РУНЕТА", tags: "каталог сервисы яндекс госуслуги рутуб", desc: "Реестр базовых цифровых и гос. сервисов.", sub: new Array(
+    { title: "ГОСУСЛУГИ", desc: "Документы, справки, запись в ведомства.", link: "https://www.gosuslugi.ru" },
+    { title: "ЯНДЕКС СЕРВИСЫ", desc: "Карты, Погода, Поиск, Диск.", link: "https://ya.ru" },
+    { title: "RUTUBE ВИДЕО", desc: "Отечественный видеохостинг.", link: "https://rutube.ru" }
+  )},
+  { title: "СПОРТ И ФИТНЕС", tags: "спорт бег турник зарядка здоровье зал", desc: "Физическая подготовка и тренировки.", sub: new Array(
+    { title: "ТУРНИК И БРУСЬЯ", desc: "Базовые программы с собственным весом." },
+    { title: "БЕГ И ВЫНОСЛИВОСТЬ", desc: "Кардио-нагрузки и контроль пульса." }
+  )},
+  { title: "АВТО И ТРАНСПОРТ", tags: "авто машина ремонт пдд навигатор", desc: "Техобслуживание, ПДД, диагностика и маршруты.", sub: new Array(
+    { title: "ДИАГНОСТИКА И ТО", desc: "Регламент замены масел, фильтров и узлов." },
+    { title: "РАСПИСАНИЕ РЕЙСОВ", desc: "Междугородние рейсы и электрички." }
+  )},
+  { title: "СТРОЙКА И ДОМ", tags: "стройка дом ремонт электрика сантехника", desc: "Справочник по строительству, электрике и ремонту.", sub: new Array(
+    { title: "ЭЛЕКТРОМОНТАЖ", desc: "Расчёт сечения кабеля, схемы щитков и защита." },
+    { title: "ВОДА И ОТОПЛЕНИЕ", desc: "Трубы, насосы, отопление и расчёты." }
+  )},
+  { title: "СВЯЗЬ И ПЕРЕВОДЧИК", tags: "переводчик языки связь мессенджер голос", desc: "Универсальный языковой шлюз.", sub: new Array(
+    { title: "ПЕРЕВОДЧИК 360", desc: "Мгновенный перевод текста и речи.", link: "https://translate.yandex.ru" },
+    { title: "ЩИТ ОТ МОШЕННИКОВ", desc: "Проверка номеров и защита от обмана." }
+  )},
+  { title: "БАРАХОЛКА 2.0 ОБМЕН", tags: "барахолка обмен запчасти ноутбуки детали", desc: "Прямой обмен рабочими узлами и деталями." },
+  { title: "КОСМОС И ЭНЕРГИЯ", tags: "космос плазма энергия реактор наука", desc: "Перспективные разработки: фотоника, мемристоры и энергетика." },
+  { title: "МУЗЫКА И АУДИО", tags: "музыка звук радио синтез треки", desc: "Звуковые полотна, синтез звука и фонотека.", link: "https://suno.com" },
+  { title: "ПРАВО И ЗАКОНЫ", tags: "право законы кодекс документы защита", desc: "Справочник правовых норм и шаблоны заявлений.", link: "https://www.consultant.ru" },
+  { title: "ПОГОДА И ПРИРОДА", tags: "погода ветер давление прогноз река", desc: "Метеосводка, ветер, температура воды и давление.", link: "https://yandex.ru/pogoda" },
+  { title: "КАРТЫ И НАВИГАЦИЯ", tags: "карты навигатор спутник координаты маршрут", desc: "Спутниковые снимки и прокладка маршрутов.", link: "https://yandex.ru/maps" },
+  { title: "ФИНАНСЫ И УЧЁТ", tags: "финансы бюджет калькулятор учет", desc: "Личный учёт ресурсов, сметы и калькуляторы." },
+  { title: "КУЛИНАРИЯ И ЗАПАСЫ", tags: "еда рецепты хранение продукты", desc: "Рецепты и правила длительного хранения продуктов." }
+);
+
+var ORBIT_NODES = new Array(
+  { label: "GOOGLE", action: "google" }, { label: "ЯНДЕКС", action: "yandex" },
+  { label: "ФОНАРИК", action: "torch" }, { label: "ДИКТОФОН", action: "dictaphone" },
+  { label: "ПЛЕЕР", action: "player" }, { label: "КАМЕРА", action: "camera" },
+  { label: "ПАМЯТЬ", action: "memory" }, { label: "+ СЛОТ", action: "add" },
+  { label: "61ZERO", action: "lab" }, { label: "СБРОС 0°", action: "reset" },
+  { label: "РУКОПИСЬ", action: "hand" }, { label: "ГОЛОС", action: "voice" }
+);
+var baseList = ROOT_SECTORS, activeList = ROOT_SECTORS, historyStack = new Array(), selectedSector = null;
+var scrollLon = 0, scrollLat = 0, velLon = 0, velLat = 0, ringAngle = 0, ringVel = 0;
+var dragMode = null, lastX = 0, lastY = 0, startX = 0, startY = 0, lastAngle = 0;
+var renderedNodes = new Array(), renderedRingNodes = new Array();
+
+function projectSphere(lon, lat, cx, cy, radius) {
+  var cosLat = Math.cos(lat);
+  return { x: cx + Math.sin(lon) * cosLat * radius, y: cy + Math.sin(lat) * radius, z: Math.cos(lon) * cosLat };
 }
-window.addEventListener('resize', resize);
-resize();
-
-var ROOT_SECTORS = [
-  { title: "КАТАЛОГИЗАТОР", tags: "каталог все приложения реестр 214", desc: "Единый реестр всех приложений, сервисов и 214 разработок лаборатории 61Zero.", sub: [
-    { title: "РУССКИЕ СЕРВИСЫ", desc: "Яндекс, Алиса, Госуслуги, Rutube и суверенные платформы.", link: "https://ya.ru" },
-    { title: "КАТАЛОГ 61ZERO (214)", desc: "Полный инженерный реестр разработок Института тварности бытия.", link: "https://github.com" },
-    { title: "ЗАЩИТА И ШИФР", desc: "Проверка подлинности сайтов и этический фильтр Прави." }
-  ]},
-  { title: "ОБУЧЕНИЕ И ШКОЛА", tags: "школа учеба книги уроки репетитор", desc: "Школьная программа 1-11 класс, открытые библиотеки и умный ИИ-репетитор.", sub: [
-    { title: "ШКОЛА 1-11 КЛАСС", desc: "Понятные разборы по математике, физике, химии и истории." },
-    { title: "КНИГИ И АРХИВ", desc: "Открытые энциклопедии, аудиокниги и научные труды.", link: "https://wikipedia.org" },
-    { title: "УМНЫЙ РЕПЕТИТОР", desc: "Персональное обучение с локальным ИИ-наставником." }
-  ]},
-  { title: "СПОРТ И ТРЕНИРОВКИ", tags: "спортзал фитнес зарядка бег здоровье", desc: "Тренировки дома, карта спортзалов, секций и контроль биоритмов.", sub: [
-    { title: "ТРЕНИРОВКИ ДОМА", desc: "Программы упражнений без тренажёров на каждый день." },
-    { title: "СПОРТЗАЛЫ РЯДОМ", desc: "Поиск секций, бассейнов и площадок в твоём городе." }
-  ]},
-  { title: "АПТЕКА И МЕДИЦИНА", tags: "лекарства врач больница здоровье", desc: "Народная аптека, поиск препаратов и верифицированный контур для клиник.", sub: [
-    { title: "ПОИСК ЛЕКАРСТВ", desc: "Инструкции простым языком, аналоги и наличие." },
-    { title: "СПЕЦ-КОНТУР НИИ", desc: "Криптографически защищённый оборот для медцентров." }
-  ]},
-  { title: "ПРОДОВОЛЬСТВИЕ", tags: "еда зерно мука масло вода продукты", desc: "Прямые слоты зерна, муки, масла и фермерских продуктов без перекупщиков.", sub: [
-    { title: "ЗЕРНО И МУКА", desc: "Прямые контракты производителей и маршруты поставок." },
-    { title: "ФЕРМЕРСКАЯ ЛАВКА", desc: "Продукты напрямую от хозяйств региона." }
-  ]},
-  { title: "СВЯЗЬ И ПЕРЕВОД", tags: "переводчик чат мессенджер голос", desc: "Этический мессенджер и голосовой переводчик 360 на все языки мира.", sub: [
-    { title: "ПЕРЕВОДЧИК 360", desc: "Мгновенный голосовой и текстовый перевод без границ." },
-    { title: "ЩИТ ОТ КРИМИНАЛА", desc: "Блокировка мошенников, наркоторговли и насилия." }
-  ]},
-  { title: "ИГРЫ И МЕДИА", tags: "игры шахматы кино музыка suno", desc: "Умные игры, синтез музыки, видео-поток и созидательный досуг.", sub: [
-    { title: "ШАХМАТЫ И ЛОГИКА", desc: "Тренировка мышления, стратегии и головоломки." },
-    { title: "МУЗЫКА 61ZERO", desc: "Звуковые полотна лаборатории на Suno.", link: "https://suno.com" }
-  ]},
-  { title: "ТЕХНИКА И ДОМ", tags: "ремонт ноутбук планшет авито барахолка", desc: "Вторая жизнь устройств, обмен деталями и мастерская 61Zero.", sub: [
-    { title: "БАРАХОЛКА 2.0", desc: "Прямой обмен старыми ноутбуками и комплектующими." },
-    { title: "МАСТЕРСКАЯ 61ZERO", desc: "УЗИ батарей (Tech-001), Рентген плат (Tech-002) и CrownOS (Tech-003).", link: "https://github.com" }
-  ]},
-  { title: "КОСМОС И ЭНЕРГИЯ", tags: "космос ракета плазма энергия фркс", desc: "Фрактальная реактивная камера сгорания (ФРКС) и выход к звёздам.", sub: [
-    { title: "ЭНЕРГИЯ И ПЛАЗМА", desc: "Чистая энергетика и гибридные двигатели." },
-    { title: "РОБОТЫ И СТЕНДЫ", desc: "Автоматизированные лаборатории будущего." }
-  ]}
-];
-var ORBIT_MODES = [
-  { label: "КАТАЛОГ", action: "catalog" },
-  { label: "ВИДЕО", action: "video" },
-  { label: "ГОЛОС", action: "voice" },
-  { label: "КАМЕРА", action: "cam" },
-  { label: "61ZERO", action: "61zero" },
-  { label: "+ СЛОТ", action: "add" }
-];
-
-var baseList = ROOT_SECTORS;
-var activeList = ROOT_SECTORS;
-var historyStack = [];
-var scrollLon = 0, scrollLat = 0;
-var velLon = 0, velLat = 0;
-var ringAngle = 0, ringVel = 0;
-var dragMode = null;
-var lastX = 0, lastY = 0, startX = 0, startY = 0, lastAngle = 0;
-var selectedSector = null;
-var renderedNodes = [];
-var renderedRingNodes = [];
 
 function getInfiniteItem(col, row) {
-  if (!activeList.length) return { title: "НЕТ СОВПАДЕНИЙ", desc: "Измените поисковый запрос." };
-  var vIdx = row * 3 + col;
+  if (!activeList.length) return { title: "ПУСТОЙ СЛОЙ", desc: "Нет совпадений по фильтру." };
   var len = activeList.length;
-  return activeList[((vIdx % len) + len) % len];
+  if (len <= 6) return activeList[(((col + row * 3) % len) + len) % len];
+  var idx = (((col * 7 + row * 13) % len) + len) % len;
+  return activeList[idx];
 }
 
-function projectSphere(lon, lat, cx, cy, rad) {
-  var clat = Math.cos(lat);
-  var z = clat * Math.cos(lon);
-  return {
-    x: cx + rad * clat * Math.sin(lon),
-    y: cy + rad * Math.sin(lat),
-    z: z
-  };
+function pointInPoly(x, y, poly) {
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 0.00001) + xi)) inside = !inside;
+  }
+  return inside;
 }
 
 function draw() {
-  ctx.fillStyle = '#030508';
-  ctx.fillRect(0, 0, W, H);
-  var cx = W / 2, cy = H / 2 + 28;
-  var ringOuter = R * 1.15;
-  var ringInner = R * 1.02;
-
+  ctx.clearRect(0, 0, W, H);
   if (!dragMode) {
-    scrollLon += velLon;
-    scrollLat += velLat;
-    ringAngle += ringVel;
-    velLon *= 0.92;
-    velLat *= 0.92;
-    ringVel *= 0.92;
+    scrollLon += velLon; scrollLat += velLat; velLon *= 0.92; velLat *= 0.92;
+    ringAngle += ringVel; ringVel *= 0.92;
   }
+  var cx = W / 2, cy = H / 2 + 24, ringOuter = R * 1.24, ringInner = R * 1.03;
 
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, ringOuter, 0, Math.PI * 2);
   ctx.arc(cx, cy, ringInner, 0, Math.PI * 2, true);
-  ctx.fillStyle = '#091326';
-  ctx.fill();
-  ctx.lineWidth = 1.8;
-  ctx.strokeStyle = '#1e90ff';
-  ctx.stroke();
+  ctx.fillStyle = '#091326'; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#1e90ff'; ctx.stroke();
 
   for (var h = 0; h < 12; h++) {
     var hAng = ringAngle + (h / 12) * Math.PI * 2;
     ctx.beginPath();
     ctx.moveTo(cx + ringInner * Math.cos(hAng), cy + ringInner * Math.sin(hAng));
     ctx.lineTo(cx + ringOuter * Math.cos(hAng), cy + ringOuter * Math.sin(hAng));
-    ctx.strokeStyle = 'rgba(100, 181, 246, 0.35)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(100, 181, 246, 0.35)'; ctx.lineWidth = 1; ctx.stroke();
   }
 
-  renderedRingNodes = [];
-  for (var m = 0; m < ORBIT_MODES.length; m++) {
-    var ang = ringAngle + (m / ORBIT_MODES.length) * Math.PI * 2 - Math.PI / 2;
+  renderedRingNodes = new Array();
+  for (var m = 0; m < ORBIT_NODES.length; m++) {
+    var ang = ringAngle + (m / ORBIT_NODES.length) * Math.PI * 2 - Math.PI / 2;
     var midR = (ringInner + ringOuter) * 0.5;
-    var rx = cx + midR * Math.cos(ang);
-    var ry = cy + midR * Math.sin(ang);
-    renderedRingNodes.push({ x: rx, y: ry, r: (ringOuter - ringInner) * 0.55, mode: ORBIT_MODES[m] });
-
-    ctx.save();
-    ctx.translate(rx, ry);
-    ctx.rotate(ang + Math.PI / 2);
-    ctx.fillStyle = '#00f5d4';
-    ctx.font = 'bold 9.5px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(ORBIT_MODES[m].label, 0, 0);
-    ctx.restore();
+    var rx = cx + midR * Math.cos(ang), ry = cy + midR * Math.sin(ang);
+    renderedRingNodes.push({ x: rx, y: ry, r: (ringOuter - ringInner) * 0.58, node: ORBIT_NODES[m] });
+    ctx.save(); ctx.translate(rx, ry); ctx.rotate(ang + Math.PI / 2);
+    ctx.fillStyle = (ORBIT_NODES[m].action === 'torch' && torchOn) ? '#ffeb3b' : '#00f5d4';
+    ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ORBIT_NODES[m].label, 0, 0); ctx.restore();
   }
   ctx.restore();
 
   var sphereGrad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.05, cx, cy, R);
-  sphereGrad.addColorStop(0, '#122647');
-  sphereGrad.addColorStop(0.7, '#071021');
-  sphereGrad.addColorStop(1, '#02050c');
-  ctx.fillStyle = sphereGrad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#00f5d4';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  sphereGrad.addColorStop(0, '#122647'); sphereGrad.addColorStop(0.7, '#071021'); sphereGrad.addColorStop(1, '#02050c');
+  ctx.fillStyle = sphereGrad; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#00f5d4'; ctx.lineWidth = 2; ctx.stroke();
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, R - 1, 0, Math.PI * 2);
-  ctx.clip();
-
-  renderedNodes = [];
-  var dLon = 0.52;
-  var dLat = 0.30;
-  var gap = 0.022;
-
-  var startCol = Math.floor((-1.65 - scrollLon) / dLon);
-  var endCol = Math.ceil((1.65 - scrollLon) / dLon);
-  var startRow = Math.floor((-1.65 - scrollLat) / dLat);
-  var endRow = Math.ceil((1.65 - scrollLat) / dLat);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, Math.PI * 2); ctx.clip();
+  renderedNodes = new Array();
+  var dLon = 0.52, dLat = 0.30, gap = 0.022;
+  var startCol = Math.floor((-1.65 - scrollLon) / dLon), endCol = Math.ceil((1.65 - scrollLon) / dLon);
+  var startRow = Math.floor((-1.65 - scrollLat) / dLat), endRow = Math.ceil((1.65 - scrollLat) / dLat);
 
   for (var r = startRow; r <= endRow; r++) {
     for (var c = startCol; c <= endCol; c++) {
-      var lon1 = scrollLon + c * dLon + gap;
-      var lon2 = scrollLon + (c + 1) * dLon - gap;
-      var lat1 = scrollLat + r * dLat + gap;
-      var lat2 = scrollLat + (r + 1) * dLat - gap;
-
-      var midLon = (lon1 + lon2) * 0.5;
-      var midLat = (lat1 + lat2) * 0.5;
+      var lon1 = scrollLon + c * dLon + gap, lon2 = scrollLon + (c + 1) * dLon - gap;
+      var lat1 = scrollLat + r * dLat + gap, lat2 = scrollLat + (r + 1) * dLat - gap;
+      var midLon = (lon1 + lon2) * 0.5, midLat = (lat1 + lat2) * 0.5;
       if (Math.abs(midLon) > 1.55 || Math.abs(midLat) > 1.55) continue;
 
       var centerP = projectSphere(midLon, midLat, cx, cy, R);
       if (centerP.z <= 0.06) continue;
 
-      var p1 = projectSphere(lon1, lat1, cx, cy, R);
-      var p2 = projectSphere(lon2, lat1, cx, cy, R);
-      var p3 = projectSphere(lon2, lat2, cx, cy, R);
-      var p4 = projectSphere(lon1, lat2, cx, cy, R);
-
-      var isCenter = centerP.z > 0.88;
+      var p1 = projectSphere(lon1, lat1, cx, cy, R), p2 = projectSphere(lon2, lat1, cx, cy, R);
+      var p3 = projectSphere(lon2, lat2, cx, cy, R), p4 = projectSphere(lon1, lat2, cx, cy, R);
       var item = getInfiniteItem(c, r);
+      var bw = Math.hypot(p2.x - p1.x, p2.y - p1.y), bh = Math.hypot(p4.x - p1.x, p4.y - p1.y);
 
-            var bw = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      var bh = Math.hypot(p4.x - p1.x, p4.y - p1.y);
-      renderedNodes.push({ poly: [p1, p2, p3, p4], z: centerP.z, item: item });
+      renderedNodes.push({ poly: new Array(p1, p2, p3, p4), z: centerP.z, item: item });
+      var isHighLOD = centerP.z >= 0.42, isCenter = centerP.z > 0.86;
 
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, centerP.z * 1.35);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.lineTo(p3.x, p3.y);
-      ctx.lineTo(p4.x, p4.y);
-      ctx.closePath();
-
-      ctx.fillStyle = isCenter ? '#0e4275' : '#0a172e';
-      ctx.fill();
-      ctx.lineWidth = isCenter ? 2.2 : 1;
-      ctx.strokeStyle = isCenter ? '#00f5d4' : '#1e90ff';
-      ctx.stroke();
-
-      var squashX = Math.max(0.18, Math.cos(midLon));
-      var squashY = Math.max(0.18, Math.cos(midLat));
-      if (bw > 24 && bh > 12) {
-        ctx.translate(centerP.x, centerP.y);
-        ctx.scale(squashX, squashY);
-        ctx.fillStyle = isCenter ? '#00f5d4' : '#e2e8f0';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        var words = item.title.split(' ');
-        if (words.length >= 2 && item.title.length > 11) {
-          var mid = Math.ceil(words.length / 2);
-          var line1 = words.slice(0, mid).join(' ');
-          var line2 = words.slice(mid).join(' ');
-          ctx.font = 'bold 9.5px sans-serif';
-          ctx.fillText(line1, 0, -6);
-          ctx.fillText(line2, 0, 6);
-        } else {
-          ctx.font = 'bold 10.5px sans-serif';
-          ctx.fillText(item.title, 0, 0);
-        }
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
+      if (!isHighLOD) {
+        ctx.fillStyle = 'rgba(13, 31, 61, ' + (centerP.z * 0.7) + ')'; ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 245, 212, ' + (centerP.z * 0.6) + ')'; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.fillStyle = 'rgba(0, 245, 212, ' + centerP.z + ')'; ctx.fillRect(centerP.x - 1.5, centerP.y - 1.5, 3, 3);
+        continue;
       }
-      ctx.restore();
 
+      ctx.fillStyle = isCenter ? 'rgba(0, 245, 212, 0.22)' : 'rgba(16, 40, 78, 0.85)'; ctx.fill();
+      ctx.strokeStyle = isCenter ? '#00f5d4' : '#2979ff'; ctx.lineWidth = isCenter ? 1.8 : 1; ctx.stroke();
+      if (item.sub && item.sub.length) { ctx.fillStyle = '#00f5d4'; ctx.fillRect(p2.x - 6, p2.y + 3, 4, 4); }
+
+      if (bw > 34 && bh > 16) {
+        var angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        ctx.save(); ctx.translate(centerP.x, centerP.y); ctx.rotate(angle);
+        ctx.fillStyle = isCenter ? '#ffffff' : '#cfd8dc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var title = item.title || "";
+        if (title.length > 13 && title.indexOf(' ') !== -1) {
+          var mid = Math.floor(title.length / 2), sp = title.indexOf(' ', mid - 3);
+          if (sp === -1) sp = title.indexOf(' ');
+          ctx.font = 'bold 9px monospace'; ctx.fillText(title.slice(0, sp), 0, -5); ctx.fillText(title.slice(sp + 1), 0, 5);
+        } else {
+          ctx.font = 'bold 9.5px monospace'; ctx.fillText(title, 0, 0);
+        }
+        ctx.restore();
+      }
     }
   }
   ctx.restore();
-
   requestAnimationFrame(draw);
 }
 function filterSphere() {
@@ -300,192 +343,332 @@ function filterSphere() {
   if (!q) { activeList = baseList; return; }
   activeList = baseList.filter(function(item) {
     return item.title.toLowerCase().indexOf(q) !== -1 ||
-           item.desc.toLowerCase().indexOf(q) !== -1 ||
+           (item.desc && item.desc.toLowerCase().indexOf(q) !== -1) ||
            (item.tags && item.tags.indexOf(q) !== -1);
   });
 }
 
-function startVoice() {
+function startVoice(targetInputId) {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert("Голосовой ввод поддерживается в Chrome / Android."); return; }
-  var rec = new SR();
-  rec.lang = 'ru-RU';
-  var btn = document.getElementById('micBtn');
-  btn.classList.add('active');
+  if (!SR) { alert("Голосовой ввод поддерживается в Chrome на Android."); return; }
+  var rec = new SR(); rec.lang = "ru-RU";
+  var btn = document.getElementById('micBtn'); btn.classList.add('active');
   rec.onresult = function(e) {
-    document.getElementById('searchInput').value = e.results[0][0].transcript;
-    filterSphere();
+    var txt = e.results.transcript;
+    document.getElementById(targetInputId).value = txt;
+    if (targetInputId === 'searchInput') filterSphere();
   };
   rec.onend = function() { btn.classList.remove('active'); };
   rec.start();
 }
 
 function handleCam(input) {
-  if (input.files && input.files[0]) {
-    openSector({ title: "ВИЗУАЛЬНЫЙ СКАНЕР", desc: "Кадр принят в контур KSK-360 (" + input.files[0].name + ")." });
+  if (input.files && input.files) {
+    openSector({ title: "ВИЗУАЛЬНЫЙ СКАНЕР", desc: "Кадр принят в контур KSK-360: " + input.files.name, link: "https://yandex.ru/images" });
   }
 }
 
-function getPos(x, y) {
-  var rect = cvs.getBoundingClientRect();
-  return {
-    x: (x - rect.left) * (cvs.width / (rect.width || 1)),
-    y: (y - rect.top) * (cvs.height / (rect.height || 1))
+var torchOn = false, torchTrack = null;
+function toggleTorch() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { alert("Браузер не даёт доступ к вспышке."); return; }
+  if (torchOn && torchTrack) { torchTrack.stop(); torchTrack = null; torchOn = false; return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+    .then(function(stream) {
+      torchTrack = stream.getVideoTracks();
+      if (torchTrack.applyConstraints) {
+        torchTrack.applyConstraints({ advanced: new Array({ torch: true }) })
+          .then(function() { torchOn = true; })
+          .catch(function() { torchTrack.stop(); alert("Вспышка заблокирована системой телефона."); });
+      }
+    }).catch(function() { alert("Разрешите доступ к камере для фонарика."); });
+}
+
+var mediaRecorder = null, audioChunks = new Array();
+function openDictaphone() {
+  closeAllModals();
+  document.getElementById('sysToolTitle').innerText = "ДИКТОФОН KSK-360";
+  document.getElementById('sysToolDesc').innerText = "Запись аудиозаметки напрямую в память телефона.";
+  document.getElementById('recControls').style.display = 'flex';
+  document.getElementById('memControls').style.display = 'none';
+  document.getElementById('sysToolPanel').style.display = 'block';
+}
+function startAudioRec() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { alert("Микрофон недоступен."); return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+    audioChunks = new Array(); mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = function(e) { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = function() {
+      var blob = new Blob(audioChunks, { type: 'audio/webm' });
+      var link = document.getElementById('recDownloadLink');
+      link.href = URL.createObjectURL(blob); link.style.display = 'inline-block';
+      stream.getTracks().forEach(function(t) { t.stop(); });
+    };
+    mediaRecorder.start();
+    document.getElementById('recStartBtn').style.display = 'none';
+    document.getElementById('recStopBtn').style.display = 'inline-block';
+    document.getElementById('recDownloadLink').style.display = 'none';
+  }).catch(function() { alert("Нет разрешения на микрофон."); });
+}
+function stopAudioRec() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+    document.getElementById('recStartBtn').style.display = 'inline-block';
+    document.getElementById('recStopBtn').style.display = 'none';
+  }
+}
+
+function loadAudioTrack(input) {
+  if (input.files && input.files) {
+    var file = input.files, audio = document.getElementById('sysAudio');
+    audio.src = URL.createObjectURL(file); audio.play();
+    document.getElementById('trackName').innerText = file.name;
+    document.getElementById('miniPlayer').style.display = 'flex';
+  }
+}
+function togglePlay() { var a = document.getElementById('sysAudio'); if (a.paused) a.play(); else a.pause(); }
+function closePlayer() { var a = document.getElementById('sysAudio'); a.pause(); document.getElementById('miniPlayer').style.display = 'none'; }
+
+function openWebSearch(engine, showPad) {
+  closeAllModals();
+  document.getElementById('wsTitle').innerText = engine === 'yandex' ? "ШЛЮЗ ПОИСКА // ЯНДЕКС" : "ШЛЮЗ ПОИСКА // GOOGLE";
+  document.getElementById('webSearchPanel').style.display = 'block';
+  document.getElementById('handPadWrap').style.display = showPad ? 'block' : 'none';
+}
+function toggleHandPad() { var w = document.getElementById('handPadWrap'); w.style.display = w.style.display === 'none' ? 'block' : 'none'; }
+function execWebSearch(engine) {
+  var q = encodeURIComponent(document.getElementById('wsQuery').value.trim());
+  var url = engine === 'yandex' ? "https://yandex.ru/search/?text=" + q : "https://www.google.com/search?q=" + q;
+  window.open(url, '_blank');
+}
+
+var hPad = document.getElementById('handPad'), hCtx = hPad.getContext('2d'), hDrawing = false, hPoints = new Array();
+function clearHandPad() { hCtx.clearRect(0, 0, hPad.width, hPad.height); hPoints = new Array(); }
+function getPadPos(e) {
+  var r = hPad.getBoundingClientRect();
+  var clientX = e.touches ? e.touches.clientX : e.clientX;
+  var clientY = e.touches ? e.touches.clientY : e.clientY;
+  return { x: (clientX - r.left) * (hPad.width / r.width), y: (clientY - r.top) * (hPad.height / r.height) };
+}
+hPad.addEventListener('pointerdown', function(e) {
+  hDrawing = true; var p = getPadPos(e); hPoints.push(p);
+  hCtx.strokeStyle = '#00f5d4'; hCtx.lineWidth = 3; hCtx.beginPath(); hCtx.moveTo(p.x, p.y);
+});
+hPad.addEventListener('pointermove', function(e) {
+  if (!hDrawing) return; var p = getPadPos(e); hPoints.push(p); hCtx.lineTo(p.x, p.y); hCtx.stroke();
+});
+window.addEventListener('pointerup', function() { hDrawing = false; });
+function recognizeStroke() {
+  if (hPoints.length < 4) return;
+  var minX = 999, maxX = 0, minY = 999, maxY = 0;
+  for (var i = 0; i < hPoints.length; i++) {
+    if (hPoints[i].x < minX) minX = hPoints[i].x; if (hPoints[i].x > maxX) maxX = hPoints[i].x;
+    if (hPoints[i].y < minY) minY = hPoints[i].y; if (hPoints[i].y > maxY) maxY = hPoints[i].y;
+  }
+  var w = maxX - minX, h = maxY - minY, start = hPoints, end = hPoints[hPoints.length - 1];
+  var distSE = Math.hypot(end.x - start.x, end.y - start.y), ch = "1";
+  if (w > h * 1.8) ch = "-";
+  else if (distSE < Math.max(w, h) * 0.35 && w > 18) ch = "0";
+  else if (w < 16 && h > 25) ch = "1";
+  else if (end.x > start.x && end.y > start.y) ch = "2";
+  else ch = "7";
+  document.getElementById('wsQuery').value += ch;
+  clearHandPad();
+}
+function openMemoryPanel() {
+  closeAllModals();
+  document.getElementById('sysToolTitle').innerText = "ПАМЯТЬ И АРХИВ 61ZERO";
+  document.getElementById('sysToolDesc').innerText = "Подключение файла базы (.json) или сохранение узлов в телефон.";
+  document.getElementById('recControls').style.display = 'none';
+  document.getElementById('memControls').style.display = 'flex';
+  document.getElementById('sysToolPanel').style.display = 'block';
+}
+function exportMemoryFile() {
+  var blob = new Blob(new Array(JSON.stringify(ROOT_SECTORS, null, 2)), { type: "application/json" });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "ksk360_memory_backup.json"; a.click();
+}
+function importMemoryFile(input) {
+  if (!input.files || !input.files[0]) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var parsed = JSON.parse(e.target.result);
+      if (Array.isArray(parsed) && parsed.length) {
+        ROOT_SECTORS = parsed; baseList = ROOT_SECTORS; activeList = ROOT_SECTORS;
+        localStorage.setItem('ksk360_full_archive', JSON.stringify(ROOT_SECTORS));
+        closeAllModals(); alert("Память подключена! Веток: " + ROOT_SECTORS.length);
+      }
+    } catch (err) { alert("Ошибка файла памяти."); }
   };
+  reader.readAsText(input.files[0]);
 }
+function resetCustomMemory() { localStorage.removeItem('ksk360_full_archive'); location.reload(); }
 
-function onDown(x, y) {
-  var p = getPos(x, y);
-  x = p.x; y = p.y;
-  var cx = W / 2, cy = H / 2 + 28;
-  var dist = Math.hypot(x - cx, y - cy);
-  startX = lastX = x;
-  startY = lastY = y;
-  if (dist > R && dist <= R * 1.22) {
-    dragMode = 'ring';
-    lastAngle = Math.atan2(y - cy, x - cx);
-  } else if (dist <= R) {
-    dragMode = 'sphere';
-  } else {
-    dragMode = null;
+function handleOrbitAction(action) {
+  if (action === 'google') openWebSearch('google', false);
+  else if (action === 'yandex') openWebSearch('yandex', false);
+  else if (action === 'hand') openWebSearch('google', true);
+  else if (action === 'torch') toggleTorch();
+  else if (action === 'dictaphone') openDictaphone();
+  else if (action === 'player') document.getElementById('audioFileInput').click();
+  else if (action === 'camera') document.getElementById('camInput').click();
+  else if (action === 'memory') openMemoryPanel();
+  else if (action === 'voice') startVoice('searchInput');
+  else if (action === 'reset') { scrollLon = 0; scrollLat = 0; velLon = 0; velLat = 0; }
+  else if (action === 'add') {
+    openSector({ title: "КОНСТРУКТОР УЗЛА", desc: "Добавьте новый сектор в текущую ветку сферы." });
+    document.getElementById('addSlotForm').style.display = 'block';
+  } else if (action === 'lab') {
+    openSector({ title: "ЛАБОРАТОРИЯ 61ZERO", desc: "Архитектура KSK-360: окно 180°, фрактальная распаковка и память.", link: "https://github.com/61Zero" });
   }
 }
 
-function onMove(x, y) {
+var DEFAULT_TRIS = new Array(
+  { label: "ФОН", action: "torch", url: "" }, { label: "GGL", action: "google", url: "" },
+  { label: "ДИК", action: "dictaphone", url: "" }, { label: "ПАМ", action: "memory", url: "" }
+);
+var triConfigs = JSON.parse(localStorage.getItem('ksk360_tris') || 'null') || DEFAULT_TRIS;
+var editingTriIdx = 0;
+function renderTris() {
+  var ids = new Array('triTL', 'triTR', 'triBL', 'triBR');
+  for (var i = 0; i < 4; i++) document.getElementById(ids[i]).innerText = triConfigs[i].label || ("T" + (i + 1));
+}
+renderTris();
+
+document.querySelectorAll('.corner-tri').forEach(function(el) {
+  var pressTimer = null, longPressed = false, idx = parseInt(el.getAttribute('data-idx'), 10);
+  el.addEventListener('pointerdown', function(e) {
+    e.stopPropagation(); longPressed = false;
+    pressTimer = setTimeout(function() { longPressed = true; openTriConfig(idx); }, 750);
+  });
+  el.addEventListener('pointerup', function(e) {
+    e.stopPropagation(); clearTimeout(pressTimer);
+    if (!longPressed) {
+      var cfg = triConfigs[idx];
+      if (cfg.action === 'url' && cfg.url) window.open(cfg.url, '_blank');
+      else handleOrbitAction(cfg.action);
+    }
+  });
+});
+
+function openTriConfig(idx) {
+  closeAllModals(); editingTriIdx = idx; var cfg = triConfigs[idx];
+  document.getElementById('triConfigTitle').innerText = "УГЛОВАЯ КЛАВИША #" + (idx + 1);
+  document.getElementById('triLabelInput').value = cfg.label;
+  document.getElementById('triActionSelect').value = cfg.action;
+  document.getElementById('triUrlInput').value = cfg.url || "";
+  document.getElementById('triConfigPanel').style.display = 'block';
+}
+function saveTriConfig() {
+  triConfigs[editingTriIdx] = {
+    label: document.getElementById('triLabelInput').value.trim().toUpperCase() || ("T" + (editingTriIdx + 1)),
+    action: document.getElementById('triActionSelect').value,
+    url: document.getElementById('triUrlInput').value.trim()
+  };
+  localStorage.setItem('ksk360_tris', JSON.stringify(triConfigs));
+  renderTris(); closeAllModals();
+}
+
+function getPos(e) {
+  var rect = cvs.getBoundingClientRect();
+  var cx = e.touches ? e.touches[0].clientX : e.clientX;
+  var cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: (cx - rect.left) * (cvs.width / rect.width), y: (cy - rect.top) * (cvs.height / rect.height) };
+}
+cvs.addEventListener('mousedown', onDown); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onUp);
+cvs.addEventListener('touchstart', onDown, { passive: false }); window.addEventListener('touchmove', onMove, { passive: false }); window.addEventListener('touchend', onUp);
+
+function onDown(e) {
+  if (e.target !== cvs) return;
+  var p = getPos(e); lastX = startX = p.x; lastY = startY = p.y;
+  var cx = W / 2, cy = H / 2 + 24, dist = Math.hypot(p.x - cx, p.y - cy);
+  if (dist > R && dist <= R * 1.26) { dragMode = 'ring'; lastAngle = Math.atan2(p.y - cy, p.x - cx); }
+  else if (dist <= R) { dragMode = 'sphere'; }
+  else { dragMode = null; }
+}
+function onMove(e) {
   if (!dragMode) return;
-  var p = getPos(x, y);
-  x = p.x; y = p.y;
-  var cx = W / 2, cy = H / 2 + 28;
+  if (e.cancelable) e.preventDefault();
+  var p = getPos(e), cx = W / 2, cy = H / 2 + 24;
   if (dragMode === 'ring') {
-    var ang = Math.atan2(y - cy, x - cx);
-    var dAng = ang - lastAngle;
+    var ang = Math.atan2(p.y - cy, p.x - cx), dAng = ang - lastAngle;
     if (dAng > Math.PI) dAng -= Math.PI * 2;
     if (dAng < -Math.PI) dAng += Math.PI * 2;
-    ringAngle += dAng;
-    ringVel = dAng * 0.6;
-    lastAngle = ang;
+    ringAngle += dAng; ringVel = dAng * 0.6; lastAngle = ang;
   } else if (dragMode === 'sphere') {
-    var dx = (x - lastX) / R;
-    var dy = (y - lastY) / R;
-    scrollLon += dx * 1.5;
-    scrollLat += dy * 1.5;
-    velLon = dx * 0.65;
-    velLat = dy * 0.65;
-    lastX = x;
-    lastY = y;
+    var dx = (p.x - lastX) / R, dy = (p.y - lastY) / R;
+    scrollLon += dx * 1.6; scrollLat += dy * 1.6; velLon = dx * 0.7; velLat = dy * 0.7;
   }
+  lastX = p.x; lastY = p.y;
 }
-
-function pointInPoly(px, py, poly) {
-  var inside = false;
-  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    var xi = poly[i].x, yi = poly[i].y;
-    var xj = poly[j].x, yj = poly[j].y;
-    var intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi);
-    if (intersect) inside = !inside;
+function onUp() {
+  if (!dragMode) return;
+  if (Math.hypot(lastX - startX, lastY - startY) < 8) {
+    if (dragMode === 'ring') {
+      for (var i = 0; i < renderedRingNodes.length; i++) {
+        var rn = renderedRingNodes[i];
+        if (Math.hypot(lastX - rn.x, lastY - rn.y) <= rn.r) { handleOrbitAction(rn.node.action); break; }
+      }
+    } else if (dragMode === 'sphere') {
+      for (var j = renderedNodes.length - 1; j >= 0; j--) {
+        var n = renderedNodes[j];
+        if (pointInPoly(lastX, lastY, n.poly)) { openSector(n.item); break; }
+      }
+    }
   }
-  return inside;
-}
-
-function onUp(x, y) {
-  var p = getPos(x, y);
-  x = p.x; y = p.y;
   dragMode = null;
-  if (Math.hypot(x - startX, y - startY) < 10) {
-    for (var m = 0; m < renderedRingNodes.length; m++) {
-      var rn = renderedRingNodes[m];
-      if (Math.hypot(x - rn.x, y - rn.y) <= rn.r) {
-        if (rn.mode.action === 'catalog') openSector(ROOT_SECTORS[0]);
-        if (rn.mode.action === 'video') openSector({ title: "ВИДЕО-ПОТОК 61ZERO", desc: "Прямой медиа-канал и трансляция стендов.", link: "https://rutube.ru" });
-        if (rn.mode.action === 'voice') startVoice();
-        if (rn.mode.action === 'cam') document.getElementById('camInput').click();
-        if (rn.mode.action === '61zero') openSector({ title: "ЛАБОРАТОРИЯ 61ZERO", desc: "214 разработок, код на GitHub и поддержка на Boosty.", link: "https://boosty.to" });
-        if (rn.mode.action === 'add') { openSector(ROOT_SECTORS[0]); toggleAddForm(); }
-        return;
-      }
-    }
-    for (var i = renderedNodes.length - 1; i >= 0; i--) {
-      var n = renderedNodes[i];
-      if (pointInPoly(x, y, n.poly)) {
-        openSector(n.item);
-        break;
-      }
-    }
-  }
 }
 
-
-
-cvs.addEventListener('mousedown', function(e) { onDown(e.clientX, e.clientY); });
-window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY); });
-window.addEventListener('mouseup', function(e) { onUp(e.clientX, e.clientY); });
-cvs.addEventListener('touchstart', function(e) { var t = e.touches[0]; onDown(t.clientX, t.clientY); });
-cvs.addEventListener('touchmove', function(e) { var t = e.touches[0]; onMove(t.clientX, t.clientY); });
-cvs.addEventListener('touchend', function(e) { var t = e.changedTouches[0]; onUp(t.clientX, t.clientY); });
-
+function closeAllModals() { document.querySelectorAll('.modal-panel').forEach(function(el) { el.style.display = 'none'; }); }
+function closePanel() { document.getElementById('panel').style.display = 'none'; }
 function openSector(item) {
-  selectedSector = item;
+  closeAllModals(); selectedSector = item;
   document.getElementById('pTitle').innerText = item.title;
-  document.getElementById('pDesc').innerText = item.desc;
+  document.getElementById('pDesc').innerText = item.desc || "Интерактивный узел контура KSK-360.";
   document.getElementById('addSlotForm').style.display = 'none';
   var linkEl = document.getElementById('pLink');
-  if (item.link) {
-    linkEl.href = item.link;
-    linkEl.style.display = 'inline-block';
-  } else {
-    linkEl.style.display = 'none';
-  }
-  document.getElementById('diveBtn').style.display = item.sub ? 'inline-block' : 'none';
+  if (item.link) { linkEl.href = item.link; linkEl.style.display = 'inline-block'; } else { linkEl.style.display = 'none'; }
+  document.getElementById('diveBtn').style.display = (item.sub && item.sub.length) ? 'inline-block' : 'none';
   document.getElementById('panel').style.display = 'block';
 }
-function closePanel() { document.getElementById('panel').style.display = 'none'; }
-function toggleAddForm() {
-  var f = document.getElementById('addSlotForm');
-  f.style.display = f.style.display === 'none' ? 'block' : 'none';
-}
+function toggleAddForm() { var f = document.getElementById('addSlotForm'); f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
 function saveNewSlot() {
   var t = document.getElementById('newSlotTitle').value.trim().toUpperCase();
   var d = document.getElementById('newSlotDesc').value.trim();
+  var u = document.getElementById('newSlotUrl').value.trim();
   if (!t) return;
-  var newItem = { title: t, tags: t.toLowerCase() + " " + d.toLowerCase(), desc: d || "Пользовательский слот KSK-360." };
-  ROOT_SECTORS.unshift(newItem);
-  baseList = activeList = ROOT_SECTORS;
-  try {
-    var saved = JSON.parse(localStorage.getItem('ksk360_custom_slots') || '[]');
-    saved.unshift(newItem);
-    localStorage.setItem('ksk360_custom_slots', JSON.stringify(saved));
-  } catch (e) {}
-  document.getElementById('newSlotTitle').value = '';
-  document.getElementById('newSlotDesc').value = '';
+  var newItem = { title: t, tags: t.toLowerCase() + " " + d.toLowerCase(), desc: d || "Пользовательский узел KSK-360.", link: u || "" };
+  if (selectedSector && selectedSector.sub) selectedSector.sub.unshift(newItem); else baseList.unshift(newItem);
+  activeList = baseList;
+  try { localStorage.setItem('ksk360_full_archive', JSON.stringify(ROOT_SECTORS)); } catch (e) {}
+  document.getElementById('newSlotTitle').value = ''; document.getElementById('newSlotDesc').value = ''; document.getElementById('newSlotUrl').value = '';
   closePanel();
 }
-(function loadSavedSlots() {
-  try {
-    var saved = JSON.parse(localStorage.getItem('ksk360_custom_slots') || '[]');
-    for (var i = saved.length - 1; i >= 0; i--) {
-      ROOT_SECTORS.unshift(saved[i]);
-    }
-  } catch (e) {}
-})();
-
 function diveIn() {
   if (!selectedSector || !selectedSector.sub) return;
-  historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText });
-  baseList = activeList = selectedSector.sub;
+  historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText, lon: scrollLon, lat: scrollLat });
+  baseList = selectedSector.sub; activeList = selectedSector.sub; scrollLon = 0; scrollLat = 0;
   document.getElementById('searchInput').value = '';
-  document.getElementById('levelTitle').innerText = 'КОНТУР // ' + selectedSector.title;
+  document.getElementById('levelTitle').innerText = "КОНТУР // " + selectedSector.title;
   document.getElementById('backBtn').style.display = 'inline-block';
   closePanel();
 }
 function goBack() {
   if (!historyStack.length) return;
   var prev = historyStack.pop();
-  baseList = activeList = prev.list;
+  baseList = prev.list; activeList = prev.list; scrollLon = prev.lon || 0; scrollLat = prev.lat || 0;
   document.getElementById('searchInput').value = '';
   document.getElementById('levelTitle').innerText = prev.title;
   if (!historyStack.length) document.getElementById('backBtn').style.display = 'none';
   closePanel();
 }
+
+(function loadSavedArchive() {
+  try {
+    var savedArchive = JSON.parse(localStorage.getItem('ksk360_full_archive') || 'null');
+    if (Array.isArray(savedArchive) && savedArchive.length) { ROOT_SECTORS = savedArchive; baseList = ROOT_SECTORS; activeList = ROOT_SECTORS; }
+  } catch (e) {}
+})();
+
 draw();
 </script>
 </body>
