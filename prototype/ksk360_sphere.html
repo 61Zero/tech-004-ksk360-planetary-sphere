@@ -4,57 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>КСК 360</title>
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b0f17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="КСК 360">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230d1117'/%3E%3Ccircle cx='256' cy='256' r='210' fill='none' stroke='%2394a3b8' stroke-width='14'/%3E%3Ccircle cx='256' cy='256' r='165' fill='%231e293b' stroke='%23e2e8f0' stroke-width='10'/%3E%3Ccircle cx='256' cy='256' r='18' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b0f17'/%3E%3Ccircle cx='256' cy='256' r='210' fill='none' stroke='%23cbd5e1' stroke-width='16'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23475569' stroke='%23f8fafc' stroke-width='10'/%3E%3Ccircle cx='215' cy='215' r='45' fill='%23ffffff' opacity='0.35'/%3E%3C/svg%3E">
 <script>
 (function(){
-  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#0d1117'/><circle cx='256' cy='256' r='210' fill='none' stroke='#94a3b8' stroke-width='14'/><circle cx='256' cy='256' r='165' fill='#1e293b' stroke='#e2e8f0' stroke-width='10'/><circle cx='256' cy='256' r='18' fill='#38bdf8'/></svg>";
-  var m = { name: "КСК 360", short_name: "КСК 360", start_url: location.href, display: "minimal-ui", background_color: "#0d1117", theme_color: "#0d1117", icons: [{ src: "data:image/svg+xml;base64," + btoa(svg), sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }] };
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#0b0f17'/><circle cx='256' cy='256' r='210' fill='none' stroke='#cbd5e1' stroke-width='16'/><circle cx='256' cy='256' r='160' fill='#475569' stroke='#f8fafc' stroke-width='10'/><circle cx='215' cy='215' r='45' fill='#ffffff' opacity='0.35'/></svg>";
+  var m = { name: "КСК 360", short_name: "КСК 360", start_url: location.href, display: "minimal-ui", background_color: "#0b0f17", theme_color: "#0b0f17", icons: [{ src: "data:image/svg+xml;base64," + btoa(svg), sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }] };
   var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(m)); document.head.appendChild(l);
 })();
 </script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #090c10; color: #e2e8f0; font-family: 'Courier New', monospace, sans-serif; overflow: hidden; touch-action: none; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #070a10; color: #f1f5f9; font-family: 'Courier New', monospace, sans-serif; overflow: hidden; touch-action: none; }
   #topHud { position: fixed; top: 8px; left: 46px; right: 46px; z-index: 15; display: flex; justify-content: space-between; align-items: center; pointer-events: none; gap: 4px; }
-  .badge { pointer-events: auto; background: linear-gradient(180deg, #1e293b, #0f172a); border: 1px solid #64748b; padding: 5px 8px; border-radius: 4px; font-size: 11px; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); }
-  .nav-btn { pointer-events: auto; background: linear-gradient(180deg, #334155, #1e293b); color: #f8fafc; border: 1px solid #94a3b8; padding: 5px 9px; border-radius: 4px; font-size: 11px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .badge { pointer-events: auto; background: linear-gradient(180deg, #475569, #1e293b); border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .nav-btn { pointer-events: auto; background: linear-gradient(180deg, #64748b, #334155); color: #fff; border: 1px solid #e2e8f0; padding: 5px 9px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; white-space: nowrap; }
   #orbitSearch { position: fixed; top: 40px; left: 50%; transform: translateX(-50%); width: calc(100% - 92px); max-width: 460px; z-index: 15; }
-  .arc-bar { display: flex; align-items: center; background: rgba(15, 23, 42, 0.94); border: 1px solid #64748b; border-radius: 6px; padding: 3px 8px; }
+  .arc-bar { display: flex; align-items: center; background: rgba(30, 41, 59, 0.94); border: 1px solid #94a3b8; border-radius: 6px; padding: 3px 8px; }
   .arc-input { flex: 1; background: transparent; border: none; color: #fff; font-size: 13px; outline: none; padding: 4px; font-family: inherit; min-width: 0; }
-  .icon-btn { background: none; border: none; color: #cbd5e1; font-size: 15px; padding: 3px 5px; cursor: pointer; }
-  .corner-tri { position: fixed; width: 42px; height: 42px; z-index: 20; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #e2e8f0; user-select: none; }
-  #triTL { top: 0; left: 0; background: linear-gradient(135deg, rgba(148,163,184,0.35) 50%, transparent 50%); border-top: 1px solid #94a3b8; border-left: 1px solid #94a3b8; padding: 0 12px 12px 0; }
-  #triTR { top: 0; right: 0; background: linear-gradient(225deg, rgba(148,163,184,0.35) 50%, transparent 50%); border-top: 1px solid #94a3b8; border-right: 1px solid #94a3b8; padding: 0 0 12px 12px; }
-  #triBL { bottom: 0; left: 0; background: linear-gradient(45deg, rgba(148,163,184,0.3) 50%, transparent 50%); border-bottom: 1px solid #94a3b8; border-left: 1px solid #94a3b8; padding: 12px 12px 0 0; }
-  #triBR { bottom: 0; right: 0; background: linear-gradient(315deg, rgba(148,163,184,0.3) 50%, transparent 50%); border-bottom: 1px solid #94a3b8; border-right: 1px solid #94a3b8; padding: 12px 0 0 12px; }
-  .modal-panel { display: none; position: fixed; bottom: 44px; left: 10px; right: 10px; max-width: 500px; margin: 0 auto; max-height: 75vh; overflow-y: auto; background: rgba(15, 23, 42, 0.97); border: 1.5px solid #94a3b8; border-radius: 8px; padding: 12px; z-index: 25; box-shadow: 0 8px 30px rgba(0,0,0,0.8); }
+  .icon-btn { background: none; border: none; color: #e2e8f0; font-size: 15px; padding: 3px 5px; cursor: pointer; }
+  .corner-tri { position: fixed; width: 42px; height: 42px; z-index: 20; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #fff; user-select: none; }
+  #triTL { top: 0; left: 0; background: linear-gradient(135deg, rgba(148,163,184,0.45) 50%, transparent 50%); border-top: 1px solid #cbd5e1; border-left: 1px solid #cbd5e1; padding: 0 12px 12px 0; }
+  #triTR { top: 0; right: 0; background: linear-gradient(225deg, rgba(148,163,184,0.45) 50%, transparent 50%); border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; padding: 0 0 12px 12px; }
+  #triBL { bottom: 0; left: 0; background: linear-gradient(45deg, rgba(148,163,184,0.4) 50%, transparent 50%); border-bottom: 1px solid #cbd5e1; border-left: 1px solid #cbd5e1; padding: 12px 12px 0 0; }
+  #triBR { bottom: 0; right: 0; background: linear-gradient(315deg, rgba(148,163,184,0.4) 50%, transparent 50%); border-bottom: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; padding: 12px 0 0 12px; }
+  .modal-panel { display: none; position: fixed; bottom: 44px; left: 10px; right: 10px; max-width: 500px; margin: 0 auto; max-height: 75vh; overflow-y: auto; background: rgba(15, 23, 42, 0.98); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px; z-index: 25; box-shadow: 0 10px 30px rgba(0,0,0,0.85); }
   .modal-panel h3 { margin: 0 0 6px 0; color: #38bdf8; font-size: 14px; text-transform: uppercase; }
-  .modal-panel p { margin: 0 0 8px 0; font-size: 12px; line-height: 1.4; color: #cbd5e1; }
-  .sys-input { width: 100%; background: #090d16; border: 1px solid #475569; color: #fff; padding: 7px; border-radius: 4px; margin-bottom: 8px; font-family: inherit; font-size: 13px; }
+  .modal-panel p { margin: 0 0 8px 0; font-size: 12px; line-height: 1.4; color: #e2e8f0; }
+  .sys-input { width: 100%; background: #090d16; border: 1px solid #64748b; color: #fff; padding: 7px; border-radius: 4px; margin-bottom: 8px; font-family: inherit; font-size: 13px; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .set-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 12px; }
   .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .calc-btn { background: #1e293b; color: #fff; border: 1px solid #475569; padding: 10px; border-radius: 4px; font-size: 15px; font-family: inherit; cursor: pointer; }
+  .calc-btn { background: #334155; color: #fff; border: 1px solid #94a3b8; padding: 10px; border-radius: 4px; font-size: 15px; font-family: inherit; cursor: pointer; }
   #pLink { display: none; color: #38bdf8; font-size: 12px; text-decoration: underline; margin-bottom: 8px; }
-  #handPad { width: 100%; height: 95px; background: #090d16; border: 1px dashed #94a3b8; border-radius: 4px; display: block; margin-bottom: 8px; touch-action: none; }
-  #miniPlayer { display: none; position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.96); border: 1px solid #94a3b8; border-radius: 6px; padding: 4px 10px; z-index: 22; font-size: 11px; align-items: center; gap: 8px; }
+  #handPad { width: 100%; height: 95px; background: #090d16; border: 1px dashed #cbd5e1; border-radius: 4px; display: block; margin-bottom: 8px; touch-action: none; }
+  #miniPlayer { display: none; position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.96); border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; z-index: 22; font-size: 11px; align-items: center; gap: 8px; }
   #clockScreen { display: none; position: fixed; inset: 0; background: #000; z-index: 40; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
-  #clockTime { font-size: 22vw; font-weight: bold; color: #e2e8f0; line-height: 1; }
+  #clockTime { font-size: 22vw; font-weight: bold; color: #f8fafc; line-height: 1; }
   #clockDate { font-size: 5.5vw; color: #94a3b8; margin: 12px 0 24px 0; }
-  canvas#c { display: block; width: 100vw; height: 100vh; }
+  canvas#c { display: block; width: 100%; height: 100%; touch-action: none; }
 </style>
 </head>
-<body>
+  <body>
   <div id="triTL" class="corner-tri" data-idx="0">T1</div>
   <div id="triTR" class="corner-tri" data-idx="1">T2</div>
   <div id="triBL" class="corner-tri" data-idx="2">T3</div>
   <div id="triBR" class="corner-tri" data-idx="3">T4</div>
 
   <div id="topHud">
-    <div class="badge" id="levelTitle">КСК 360 // ТИТАН</div>
+    <div class="badge" id="levelTitle">КСК 360 // ХРОМ</div>
     <button class="nav-btn" onclick="cycleViewMode()">ШАР/ЭКР</button>
     <button class="nav-btn" onclick="openSettings()">&#9881;</button>
     <button class="nav-btn" id="backBtn" style="display:none;" onclick="goBack()">&#8592;</button>
@@ -62,7 +62,7 @@
 
   <div id="orbitSearch">
     <div class="arc-bar">
-      <span style="color:#94a3b8;font-size:13px;">&#128269;</span>
+      <span style="color:#cbd5e1;font-size:13px;">&#128269;</span>
       <input type="text" id="searchInput" class="arc-input" placeholder="Поиск по КСК 360..." oninput="filterSphere()">
       <button class="icon-btn" id="micBtn" onclick="startVoice('searchInput')">&#127908;</button>
       <button class="icon-btn" onclick="document.getElementById('camInput').click()">&#128247;</button>
@@ -91,10 +91,11 @@
   </div>
 
   <canvas id="c"></canvas>
+
   <div id="panel" class="modal-panel">
     <h3 id="pTitle"></h3>
     <p id="pDesc"></p>
-    <a id="pLink" href="#" target="_blank">&#8599; ОТКРЫТЬ ПОДПРОГРАММУ / СЕРВИС</a>
+    <a id="pLink" href="#" target="_blank">&#8599; ОТКРЫТЬ СЕРВИС / ПОДПРОГРАММУ</a>
     <div class="btn-row">
       <button class="nav-btn" id="diveBtn" onclick="diveIn()">РАСКРЫТЬ ВГЛУБЬ &#8594;</button>
       <button class="nav-btn" onclick="shareNodeQR()">QR-КОД</button>
@@ -102,20 +103,19 @@
       <button class="nav-btn" onclick="closeAllModals()">ЗАКРЫТЬ</button>
     </div>
     <div id="addSlotForm" style="display:none;margin-top:10px;border-top:1px solid #334155;padding-top:8px;">
-      <input type="text" id="newSlotTitle" class="sys-input" placeholder="Название узла...">
+      <input type="text" id="newSlotTitle" class="sys-input" placeholder="Короткое название...">
       <input type="text" id="newSlotDesc" class="sys-input" placeholder="Описание / заметка...">
       <input type="text" id="newSlotUrl" class="sys-input" placeholder="Ссылка https://... (необязательно)">
       <button class="nav-btn" style="width:100%;" onclick="saveNewSlot()">СОХРАНИТЬ В ПАМЯТЬ</button>
     </div>
   </div>
-
   <div id="settingsPanel" class="modal-panel">
     <h3>НАСТРОЙКИ И ОФОРМЛЕНИЕ КСК 360</h3>
     <p id="diagStatus" style="color:#38bdf8;font-size:11px;">Диагностика: готов к работе</p>
     <div class="set-row">
       <span>Оформление (Скин)</span>
       <select id="setTheme" class="sys-input" style="width:150px;margin:0;" onchange="applySettings()">
-        <option value="metal">Титан (Металл 3D)</option>
+        <option value="metal">Хром / Титан 3D</option>
         <option value="neon">Неон 61Zero</option>
       </select>
     </div>
@@ -157,6 +157,7 @@
     </div>
     <button class="nav-btn" style="width:100%;margin-top:8px;" onclick="closeAllModals()">ЗАКРЫТЬ</button>
   </div>
+
   <div id="webSearchPanel" class="modal-panel">
     <h3 id="wsTitle">ПОИСК // ЯНДЕКС</h3>
     <div class="arc-bar" style="margin-bottom:8px;">
@@ -177,12 +178,11 @@
       <button class="nav-btn" onclick="closeAllModals()">&#10005;</button>
     </div>
   </div>
-
   <div id="sysToolPanel" class="modal-panel">
     <h3 id="sysToolTitle">МОДУЛЬ УСТРОЙСТВА</h3>
     <p id="sysToolDesc"></p>
     <div id="qrBox" style="display:none;text-align:center;margin:8px 0;">
-      <img id="qrImg" style="width:160px;height:160px;border:2px solid #94a3b8;border-radius:6px;background:#fff;padding:4px;">
+      <img id="qrImg" style="width:160px;height:160px;border:2px solid #cbd5e1;border-radius:6px;background:#fff;padding:4px;">
     </div>
     <div id="timerBox" style="display:none;">
       <div id="timerVal" style="font-size:26px;text-align:center;color:#38bdf8;margin:6px 0;">00:00.0</div>
@@ -193,8 +193,8 @@
     </div>
     <div id="alarmBox" style="display:none;">
       <input type="time" id="alarmTime" class="sys-input">
-      <input type="text" id="alarmText" class="sys-input" placeholder="Текст напоминания (напр. Таблетки)...">
-      <button class="nav-btn" style="width:100%;" onclick="setAlarm()">ВКЛЮЧИТЬ НАПОМИНАНИЕ</button>
+      <input type="text" id="alarmText" class="sys-input" placeholder="Текст напоминания...">
+      <button class="nav-btn" style="width:100%;" onclick="setAlarm()">ВКЛЮЧИТЬ СИГНАЛ</button>
     </div>
     <div id="recControls" style="display:none;" class="btn-row">
       <button class="nav-btn" id="recStartBtn" style="background:#991b1b;" onclick="startAudioRec()">&#9679; ЗАПИСЬ</button>
@@ -232,65 +232,66 @@
 
 <script>
 var cvs = document.getElementById('c'), ctx = cvs.getContext('2d'), W, H, R;
-var appSettings = JSON.parse(localStorage.getItem('ksk360_settings') || 'null') || {
+var appSettings = JSON.parse(localStorage.getItem('ksk360_settings_v2') || 'null') || {
   theme: 'metal', viewMode: 'sphere', scale: 'normal', mag: true, autoSort: true, torchEnabled: true, micEnabled: true, autoClock: false
 };
 
 var ROOT_SECTORS = [
-  { title: "КАЛЬКУЛЯТОР", fn: "calc", desc: "Встроенный инженерный калькулятор." },
-  { title: "СЕКУНДОМЕР", fn: "timer", desc: "Точный секундомер для спорта и замеров." },
-  { title: "НАПОМИНАНИЯ", fn: "alarm", desc: "Звуковой будильник-напоминалка на экран." },
-  { title: "ФОНАРИК LED", fn: "torch", desc: "Включение вспышки камеры телефона." },
-  { title: "ДИКТОФОН", fn: "dictaphone", desc: "Запись голоса в память телефона." },
-  { title: "АУДИОПЛЕЕР", fn: "player", desc: "Проигрывание музыки с памяти устройства." },
-  { title: "СКАНЕР КАМЕРЫ", fn: "camera", desc: "Съёмка и визуальный поиск Яндекс." },
-  { title: "ЯНДЕКС ПОИСК", key: "яндекс", desc: "Поиск, Карты, Погода, Переводчик и Музыка.", sub: [
-    { title: "ЯНДЕКС ПОИСК", desc: "Поиск по Рунету.", link: "https://ya.ru" },
-    { title: "ЯНДЕКС КАРТЫ", desc: "Навигатор и транспорт.", link: "https://yandex.ru/maps" },
-    { title: "ЯНДЕКС ПОГОДА", desc: "Прогноз и карта осадков.", link: "https://yandex.ru/pogoda" },
-    { title: "ПЕРЕВОДЧИК", desc: "Перевод речи и текста.", link: "https://translate.yandex.ru" }
+  { title: "КАЛЬКУЛ.", fn: "calc", desc: "Встроенный инженерный калькулятор." },
+  { title: "ТАЙМЕР", fn: "timer", desc: "Точный секундомер для замеров." },
+  { title: "СИГНАЛ", fn: "alarm", desc: "Напоминание со звуковым сигналом." },
+  { title: "ФОНАРИК", fn: "torch", desc: "Включение вспышки камеры." },
+  { title: "ДИКТОФОН", fn: "dictaphone", desc: "Запись голоса в память." },
+  { title: "ПЛЕЕР", fn: "player", desc: "Аудиоплеер с памяти устройства." },
+  { title: "КАМЕРА", fn: "camera", desc: "Съёмка и поиск по фото." },
+  { title: "ЯНДЕКС", key: "яндекс", desc: "Поиск, Карты, Погода и Переводчик.", sub: [
+    { title: "ПОИСК ЯНД", desc: "Поиск по Рунету.", link: "https://ya.ru" },
+    { title: "КАРТЫ", desc: "Навигатор и транспорт.", link: "https://yandex.ru/maps" },
+    { title: "ПОГОДА", desc: "Прогноз и карта осадков.", link: "https://yandex.ru/pogoda" },
+    { title: "ПЕРЕВОД", desc: "Перевод речи и текста.", link: "https://translate.yandex.ru" }
   ]},
-  { title: "ИГРЫ И ФЛОТ", key: "игр", desc: "Яндекс Игры, шахматы и симуляторы.", sub: [
-    { title: "ЯНДЕКС ИГРЫ", desc: "Игры без установки.", link: "https://yandex.ru/games" },
-    { title: "ШАХМАТЫ", desc: "Интеллектуальные партии.", link: "https://lichess.org" }
+  { title: "ИГРЫ", key: "игр", desc: "Яндекс Игры, шахматы и симуляторы.", sub: [
+    { title: "ЯНД. ИГРЫ", desc: "Игры без установки.", link: "https://yandex.ru/games" },
+    { title: "ШАХМАТЫ", desc: "Партии и задачи.", link: "https://lichess.org" }
   ]},
-  { title: "БОЛЬНИЦА 112", key: "больниц", desc: "Запись к врачу, аптеки и вызов 112.", sub: [
-    { title: "ЗАПИСЬ К ВРАЧУ", desc: "Регистратура Госуслуг.", link: "https://www.gosuslugi.ru/category/health" },
-    { title: "ПОИСК ЛЕКАРСТВ", desc: "Наличие и аналоги в аптеках.", link: "https://aptekamos.ru" },
-    { title: "ВЫЗОВ 112", desc: "Экстренная помощь.", link: "tel:112" }
+  { title: "БОЛЬНИЦА", key: "больниц", desc: "Запись к врачу и вызов 112.", sub: [
+    { title: "К ВРАЧУ", desc: "Регистратура Госуслуг.", link: "https://www.gosuslugi.ru/category/health" },
+    { title: "ВЫЗОВ 112", desc: "Экстренная служба.", link: "tel:112" }
   ]},
-  { title: "ШКОЛА И НАУКА", key: "школ", desc: "Моя Школа, Яндекс Учебник и справочники.", sub: [
-    { title: "МОЯ ШКОЛА", desc: "Электронный дневник.", link: "https://myschool.edu.ru" },
-    { title: "ЯНДЕКС УЧЕБНИК", desc: "Задачи и разборы.", link: "https://education.yandex.ru" }
+  { title: "АПТЕКА", key: "аптек", desc: "Поиск лекарств и аналогов.", link: "https://aptekamos.ru" },
+  { title: "ШКОЛА", key: "школ", desc: "Моя Школа и Яндекс Учебник.", sub: [
+    { title: "ДНЕВНИК", desc: "Моя Школа.", link: "https://myschool.edu.ru" },
+    { title: "УЧЕБНИК", desc: "Яндекс Учебник.", link: "https://education.yandex.ru" }
   ]},
-  { title: "ЛОДОЧНЫЙ СПОРТ", key: "лод", desc: "Акватория, гребля, катера и погода на воде.", sub: [
-    { title: "КАРТА ВОДОЁМОВ", desc: "Береговая линия и глубины.", link: "https://yandex.ru/maps" },
-    { title: "ЛОДКИ И МОТОРЫ", desc: "Снаряжение и техобслуживание." }
+  { title: "ЛОДКИ", key: "лод", desc: "Акватория, гребля, катера и погода.", sub: [
+    { title: "АКВАТОРИЯ", desc: "Карта водоёмов.", link: "https://yandex.ru/maps" },
+    { title: "МОТОРЫ", desc: "Лодки и снаряжение." }
   ]},
-  { title: "МАГАЗИНЫ", key: "магазин", desc: "Яндекс Маркет, Лавка и заказы.", sub: [
-    { title: "ЯНДЕКС МАРКЕТ", desc: "Товары, техника и запчасти.", link: "https://market.yandex.ru" },
-    { title: "ЯНДЕКС ЛАВКА", desc: "Доставка продуктов.", link: "https://eda.yandex.ru" }
+  { title: "МАГАЗИНЫ", key: "магазин", desc: "Яндекс Маркет и Лавка.", sub: [
+    { title: "МАРКЕТ", desc: "Товары и техника.", link: "https://market.yandex.ru" },
+    { title: "ЛАВКА", desc: "Доставка продуктов.", link: "https://eda.yandex.ru" }
   ]},
   { title: "ГОСУСЛУГИ", key: "гос", desc: "Документы, МФЦ и справки.", link: "https://www.gosuslugi.ru" },
-  { title: "RUTUBE ВИДЕО", key: "видео", desc: "Видеохостинг и трансляции.", link: "https://rutube.ru" },
-  { title: "61ZERO ЛАБ", key: "61zero", desc: "Инженерные проекты (Жук Р. В.).", sub: [
-    { title: "УЗИ БАТАРЕЙ", desc: "Диагностика ячеек Tech-001." },
-    { title: "РЕНТГЕН ПЛАТ", desc: "Дефектоскопия Tech-002." },
-    { title: "GITHUB 61ZERO", desc: "Исходный код.", link: "https://github.com/61Zero" }
-  ]}
+  { title: "RUTUBE", key: "видео", desc: "Видеохостинг и трансляции.", link: "https://rutube.ru" },
+  { title: "61ZERO", key: "61zero", desc: "Лаборатория (Жук Р. В.).", sub: [
+    { title: "УЗИ АКБ", desc: "Диагностика ячеек Tech-001." },
+    { title: "РЕНТГЕН", desc: "Дефектоскопия Tech-002." },
+    { title: "GITHUB", desc: "Исходный код.", link: "https://github.com/61Zero" }
+  ]},
+  { title: "ПРАВО", key: "прав", desc: "Кодексы РФ и законы.", link: "https://www.consultant.ru" }
 ];
 
 var INNER_RING = [
-  { label: "ФОНАРИК", action: "torch" }, { label: "КАМЕРА", action: "camera" },
-  { label: "ДИКТОФОН", action: "dictaphone" }, { label: "ПЛЕЕР", action: "player" },
-  { label: "КАЛЬКУЛ.", action: "calc" }, { label: "ТАЙМЕР", action: "timer" },
-  { label: "ЧАСЫ", action: "clock" }, { label: "НАСТРОЙКИ", action: "settings" }
+  { label: "ФОНАРЬ", action: "torch" }, { label: "КАМЕРА", action: "camera" }, { label: "ДИКТ.", action: "dictaphone" }, { label: "ПЛЕЕР", action: "player" },
+  { label: "КАЛЬК.", action: "calc" }, { label: "ТАЙМЕР", action: "timer" }, { label: "СИГНАЛ", action: "alarm" }, { label: "ЧАСЫ", action: "clock" },
+  { label: "ТЕСТ", action: "diag" }, { label: "СБРОС 0°", action: "reset" }, { label: "МАСШТАБ", action: "scale" }, { label: "СКИН", action: "theme" },
+  { label: "ПАМЯТЬ", action: "memory" }, { label: "+ СЛОТ", action: "add" }, { label: "ЭКРАН", action: "mode" }, { label: "НАСТР.", action: "settings" }
 ];
 var OUTER_RING = [
-  { label: "ЯНДЕКС", action: "yandex" }, { label: "GOOGLE", action: "google" },
-  { label: "ГОЛОС", action: "voice" }, { label: "РУКОПИСЬ", action: "hand" },
-  { label: "СИГНАЛ", action: "alarm" }, { label: "ПАМЯТЬ", action: "memory" },
-  { label: "+ СЛОТ", action: "add" }, { label: "ЭКРАН", action: "mode" }
+  { label: "ЯНДЕКС", action: "yandex" }, { label: "GOOGLE", action: "google" }, { label: "ГОЛОС", action: "voice" }, { label: "РУКОП.", action: "hand" },
+  { label: "КАРТЫ", url: "https://yandex.ru/maps" }, { label: "ПОГОДА", url: "https://yandex.ru/pogoda" }, { label: "ПЕРЕВОД", url: "https://translate.yandex.ru" }, { label: "МАРКЕТ", url: "https://market.yandex.ru" },
+  { label: "ГОСУСЛ.", url: "https://www.gosuslugi.ru" }, { label: "ШКОЛА", url: "https://myschool.edu.ru" }, { label: "АПТЕКА", url: "https://aptekamos.ru" }, { label: "ИГРЫ", url: "https://yandex.ru/games" },
+  { label: "RUTUBE", url: "https://rutube.ru" }, { label: "ЗАКОНЫ", url: "https://www.consultant.ru" }, { label: "ВЫЗОВ", url: "tel:112" }, { label: "GITHUB", url: "https://github.com/61Zero" }
 ];
 var baseList = ROOT_SECTORS, activeList = ROOT_SECTORS, historyStack = [], selectedSector = null;
 var scrollLon = 0, scrollLat = 0, velLon = 0, velLat = 0;
@@ -299,13 +300,13 @@ var dragMode = null, lastX = 0, lastY = 0, startX = 0, startY = 0, lastAngle = 0
 var renderedNodes = [], renderedInRing = [], renderedOutRing = [];
 var morphVal = appSettings.viewMode === 'screen' ? 1 : 0, idleSec = 0, tiltX = 0, tiltY = 0;
 
-function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; R = Math.min(W, H) * 0.36; }
+function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; R = Math.min(W, H) * 0.35; }
 window.addEventListener('resize', resize); resize();
 
 window.addEventListener('deviceorientation', function(e) {
   if (appSettings.mag && e.gamma !== null && e.beta !== null) {
-    tiltX = Math.max(-25, Math.min(25, e.gamma)) * 0.6;
-    tiltY = Math.max(-25, Math.min(25, e.beta - 45)) * 0.6;
+    tiltX = Math.max(-25, Math.min(25, e.gamma)) * 0.65;
+    tiltY = Math.max(-25, Math.min(25, e.beta - 45)) * 0.65;
   }
 });
 
@@ -346,54 +347,54 @@ function draw() {
   }
 
   var cx = W / 2, cy = H / 2 + 24;
-  var rIn1 = R * 1.02, rIn2 = R * 1.18, rOut1 = R * 1.19, rOut2 = R * 1.35;
+  var rIn1 = R * 1.02, rIn2 = R * 1.19, rOut1 = R * 1.20, rOut2 = R * 1.37;
 
   if (morphVal < 0.85) {
     ctx.save(); ctx.globalAlpha = 1 - morphVal;
     ctx.beginPath(); ctx.arc(cx, cy, rOut2, 0, Math.PI * 2); ctx.arc(cx, cy, rIn1, 0, Math.PI * 2, true);
-    ctx.fillStyle = isMetal ? '#0f172a' : '#091326'; ctx.fill();
+    ctx.fillStyle = isMetal ? '#1e293b' : '#091326'; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, rIn2, 0, Math.PI * 2);
-    ctx.strokeStyle = isMetal ? '#64748b' : '#1e90ff'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = isMetal ? '#cbd5e1' : '#1e90ff'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, rOut2, 0, Math.PI * 2); ctx.stroke();
 
     renderedInRing = []; renderedOutRing = [];
     for (var i = 0; i < INNER_RING.length; i++) {
       var a1 = inAngle + (i / INNER_RING.length) * Math.PI * 2 - Math.PI / 2;
       var rm1 = (rIn1 + rIn2) * 0.5, rx1 = cx + rm1 * Math.cos(a1), ry1 = cy + rm1 * Math.sin(a1);
-      renderedInRing.push({ x: rx1, y: ry1, r: (rIn2 - rIn1) * 0.65, node: INNER_RING[i] });
+      renderedInRing.push({ x: rx1, y: ry1, r: (rIn2 - rIn1) * 0.55, node: INNER_RING[i] });
       ctx.save(); ctx.translate(rx1, ry1); ctx.rotate(a1 + Math.PI / 2);
-      ctx.fillStyle = (INNER_RING[i].action === 'torch' && torchOn) ? '#facc15' : (isMetal ? '#e2e8f0' : '#00f5d4');
-      ctx.font = 'bold 8.5px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = (INNER_RING[i].action === 'torch' && torchOn) ? '#facc15' : (isMetal ? '#f8fafc' : '#00f5d4');
+      ctx.font = 'bold 7.5px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(INNER_RING[i].label, 0, 0); ctx.restore();
     }
     for (var j = 0; j < OUTER_RING.length; j++) {
       var a2 = outAngle + (j / OUTER_RING.length) * Math.PI * 2 - Math.PI / 2;
       var rm2 = (rOut1 + rOut2) * 0.5, rx2 = cx + rm2 * Math.cos(a2), ry2 = cy + rm2 * Math.sin(a2);
-      renderedOutRing.push({ x: rx2, y: ry2, r: (rOut2 - rOut1) * 0.65, node: OUTER_RING[j] });
+      renderedOutRing.push({ x: rx2, y: ry2, r: (rOut2 - rOut1) * 0.55, node: OUTER_RING[j] });
       ctx.save(); ctx.translate(rx2, ry2); ctx.rotate(a2 + Math.PI / 2);
-      ctx.fillStyle = isMetal ? '#38bdf8' : '#64b5f6';
-      ctx.font = 'bold 8.5px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = isMetal ? '#7dd3fc' : '#64b5f6';
+      ctx.font = 'bold 7.5px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(OUTER_RING[j].label, 0, 0); ctx.restore();
     }
     ctx.restore();
   }
 
   var baseR = R * (1 - morphVal) + (Math.max(W, H) * 0.58) * morphVal;
-  var grad = ctx.createRadialGradient(cx - R * 0.3 + tiltX, cy - R * 0.3 + tiltY, R * 0.05, cx, cy, baseR);
-  if (isMetal) { grad.addColorStop(0, '#475569'); grad.addColorStop(0.55, '#1e293b'); grad.addColorStop(1, '#090d16'); }
+  var grad = ctx.createRadialGradient(cx - R * 0.35 + tiltX, cy - R * 0.35 + tiltY, R * 0.04, cx, cy, baseR);
+  if (isMetal) { grad.addColorStop(0, '#cbd5e1'); grad.addColorStop(0.28, '#64748b'); grad.addColorStop(0.75, '#1e293b'); grad.addColorStop(1, '#090d16'); }
   else { grad.addColorStop(0, '#122647'); grad.addColorStop(1, '#02050c'); }
   ctx.fillStyle = grad;
   ctx.beginPath();
   if (morphVal < 0.9) ctx.arc(cx, cy, baseR, 0, Math.PI * 2); else ctx.rect(0, 74, W, H - 74);
   ctx.fill();
-  ctx.strokeStyle = isMetal ? '#94a3b8' : '#00f5d4'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = isMetal ? '#f1f5f9' : '#00f5d4'; ctx.lineWidth = 2.5; ctx.stroke();
 
   ctx.save(); ctx.beginPath();
   if (morphVal < 0.9) ctx.arc(cx, cy, baseR - 1, 0, Math.PI * 2); else ctx.rect(0, 75, W, H - 75);
   ctx.clip();
 
   if (appSettings.mag && morphVal < 0.5) {
-    ctx.strokeStyle = isMetal ? 'rgba(148,163,184,0.16)' : 'rgba(0,245,212,0.14)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = isMetal ? 'rgba(255,255,255,0.22)' : 'rgba(0,245,212,0.14)'; ctx.lineWidth = 1;
     for (var ml = -3; ml <= 3; ml++) {
       ctx.beginPath(); ctx.ellipse(cx + tiltX * 0.3, cy, Math.abs(ml) * R * 0.28 + 14, R, 0, 0, Math.PI * 2); ctx.stroke();
     }
@@ -401,7 +402,7 @@ function draw() {
 
   renderedNodes = [];
   var isLarge = appSettings.scale === 'large';
-  var dLon = isLarge ? 0.64 : 0.48, dLat = isLarge ? 0.48 : 0.36, gap = 0.025;
+  var dLon = isLarge ? 0.68 : 0.52, dLat = isLarge ? 0.48 : 0.36, gap = 0.03;
   var startCol = Math.floor((-1.5 - scrollLon) / dLon), endCol = Math.ceil((1.5 - scrollLon) / dLon);
   var startRow = Math.floor((-1.5 - scrollLat) / dLat), endRow = Math.ceil((1.5 - scrollLat) / dLat);
 
@@ -413,7 +414,7 @@ function draw() {
       if (Math.abs(midLon) > 1.48 || Math.abs(midLat) > 1.48) continue;
 
       var centerP = projectNode(midLon, midLat, cx, cy, R, morphVal);
-      if (centerP.z <= 0.12) continue;
+      if (centerP.z <= 0.14) continue;
 
       var p1 = projectNode(lon1, lat1, cx, cy, R, morphVal), p2 = projectNode(lon2, lat1, cx, cy, R, morphVal);
       var p3 = projectNode(lon2, lat2, cx, cy, R, morphVal), p4 = projectNode(lon1, lat2, cx, cy, R, morphVal);
@@ -424,22 +425,22 @@ function draw() {
       var isCenter = centerP.z > 0.84;
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
       if (isMetal) {
-        ctx.fillStyle = isCenter ? 'rgba(15, 23, 42, 0.78)' : 'rgba(15, 23, 42, 0.45)'; ctx.fill();
-        ctx.strokeStyle = isCenter ? '#e2e8f0' : 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = isCenter ? 1.6 : 0.9; ctx.stroke();
+        ctx.fillStyle = isCenter ? 'rgba(15, 23, 42, 0.82)' : 'rgba(15, 23, 42, 0.58)'; ctx.fill();
+        ctx.strokeStyle = isCenter ? '#ffffff' : 'rgba(226, 232, 240, 0.55)'; ctx.lineWidth = isCenter ? 1.8 : 1; ctx.stroke();
       } else {
         ctx.fillStyle = isCenter ? 'rgba(0, 245, 212, 0.22)' : 'rgba(16, 40, 78, 0.85)'; ctx.fill();
         ctx.strokeStyle = isCenter ? '#00f5d4' : '#2979ff'; ctx.lineWidth = isCenter ? 1.8 : 1; ctx.stroke();
       }
 
-      if (bw > 30 && bh > 14) {
+      if (bw > 28 && bh > 14) {
         var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
         ctx.save(); ctx.translate(centerP.x, centerP.y); ctx.rotate(ang);
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var fSize = isLarge ? 11.5 : 9;
+        var fSize = isLarge ? 10.5 : 8.5;
         ctx.font = 'bold ' + fSize + 'px monospace';
-        var title = item.title || "";
+        var title = (item.title || "").slice(0, 9);
         if (isMetal) { ctx.fillStyle = '#020617'; ctx.fillText(title, 0, -1); }
-        ctx.fillStyle = isCenter ? '#ffffff' : (isMetal ? '#cbd5e1' : '#00f5d4');
+        ctx.fillStyle = isCenter ? '#ffffff' : (isMetal ? '#f1f5f9' : '#00f5d4');
         ctx.fillText(title, 0, 0); ctx.restore();
       }
     }
@@ -541,15 +542,14 @@ function importMemoryFile(input) {
   r.onload = function(e) { try { var p = JSON.parse(e.target.result); if (Array.isArray(p) && p.length) { ROOT_SECTORS = p; baseList = p; activeList = p; localStorage.setItem('ksk360_full_archive', JSON.stringify(p)); closeAllModals(); alert("Память загружена!"); } } catch (err) { alert("Ошибка файла."); } };
   r.readAsText(input.files[0]);
 }
+
 function cycleViewMode() { appSettings.viewMode = appSettings.viewMode === 'sphere' ? 'screen' : 'sphere'; saveSettings(); }
 function openSettings() { closeAllModals(); document.getElementById('setTheme').value = appSettings.theme; document.getElementById('setViewMode').value = appSettings.viewMode; document.getElementById('setScale').value = appSettings.scale; document.getElementById('chkMag').checked = appSettings.mag; document.getElementById('chkAutoSort').checked = appSettings.autoSort; document.getElementById('chkTorch').checked = appSettings.torchEnabled; document.getElementById('chkMic').checked = appSettings.micEnabled; document.getElementById('chkAutoClock').checked = appSettings.autoClock; document.getElementById('settingsPanel').style.display = 'block'; }
 function applySettings() { appSettings.theme = document.getElementById('setTheme').value; appSettings.viewMode = document.getElementById('setViewMode').value; appSettings.scale = document.getElementById('setScale').value; appSettings.mag = document.getElementById('chkMag').checked; appSettings.autoSort = document.getElementById('chkAutoSort').checked; appSettings.torchEnabled = document.getElementById('chkTorch').checked; appSettings.micEnabled = document.getElementById('chkMic').checked; appSettings.autoClock = document.getElementById('chkAutoClock').checked; saveSettings(); }
-function saveSettings() { localStorage.setItem('ksk360_settings', JSON.stringify(appSettings)); document.getElementById('levelTitle').innerText = appSettings.theme === 'metal' ? "КСК 360 // ТИТАН" : "КСК 360 // НЕОН"; }
-
+function saveSettings() { localStorage.setItem('ksk360_settings_v2', JSON.stringify(appSettings)); document.getElementById('levelTitle').innerText = appSettings.theme === 'metal' ? "КСК 360 // ХРОМ" : "КСК 360 // НЕОН"; }
 function runHardwareDiag() { var c = navigator.hardwareConcurrency || 2, m = navigator.deviceMemory || 2; if (W < 360) appSettings.scale = 'large'; saveSettings(); document.getElementById('diagStatus').innerText = "Экран: " + W + "x" + H + " | Ядра: " + c + " | ОЗУ: ~" + m + "ГБ | Скин: " + appSettings.theme.toUpperCase(); }
 function exitAppClean() { if (torchOn && torchTrack) { torchTrack.stop(); torchOn = false; } closePlayer(); closeAllModals(); window.close(); document.body.innerHTML = "<div style='padding:40px 20px;text-align:center;color:#e2e8f0;'><h2>СЕАНС КСК 360 ЗАВЕРШЁН</h2><button class='nav-btn' onclick='location.reload()'>ЗАПУСТИТЬ СНОВА</button></div>"; }
-function wipeAllData() { if (!confirm("Точно удалить все добавленные папки, настройки и сбросить КСК 360?")) return; localStorage.removeItem('ksk360_full_archive'); localStorage.removeItem('ksk360_settings'); localStorage.removeItem('ksk360_tris'); location.reload(); }
-
+function wipeAllData() { if (!confirm("Точно удалить все добавленные папки, настройки и сбросить КСК 360?")) return; localStorage.removeItem('ksk360_full_archive'); localStorage.removeItem('ksk360_settings_v2'); localStorage.removeItem('ksk360_tris'); location.reload(); }
 function updateClock() {
   var now = new Date(), hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
   document.getElementById('clockTime').innerText = hh + ":" + mm;
@@ -565,7 +565,11 @@ function handleAction(a) {
   idleSec = 0;
   if (a === 'yandex') openWebSearch('yandex', false); else if (a === 'google') openWebSearch('google', false); else if (a === 'hand') openWebSearch('yandex', true);
   else if (a === 'torch') toggleTorch(); else if (a === 'clock') enterClockMode(); else if (a === 'mode') cycleViewMode();
-  else if (a === 'settings') openSettings(); else if (a === 'calc') { closeAllModals(); document.getElementById('calcPanel').style.display = 'block'; }
+  else if (a === 'settings') openSettings(); else if (a === 'diag') { openSettings(); runHardwareDiag(); }
+  else if (a === 'reset') { scrollLon = 0; scrollLat = 0; velLon = 0; velLat = 0; }
+  else if (a === 'scale') { appSettings.scale = appSettings.scale === 'large' ? 'normal' : 'large'; saveSettings(); }
+  else if (a === 'theme') { appSettings.theme = appSettings.theme === 'metal' ? 'neon' : 'metal'; saveSettings(); }
+  else if (a === 'calc') { closeAllModals(); document.getElementById('calcPanel').style.display = 'block'; }
   else if (a === 'timer') openTimer(); else if (a === 'alarm') openAlarm(); else if (a === 'dictaphone') openDictaphone();
   else if (a === 'player') document.getElementById('audioFileInput').click(); else if (a === 'camera') document.getElementById('camInput').click();
   else if (a === 'memory') openMemoryPanel(); else if (a === 'voice') startVoice('searchInput');
@@ -582,25 +586,21 @@ document.querySelectorAll('.corner-tri').forEach(function(el) {
   el.addEventListener('pointerup', function(e) { e.stopPropagation(); clearTimeout(tm); if (!lp) { var c = triConfigs[idx]; if (c.action === 'url' && c.url) window.open(c.url, '_blank'); else handleAction(c.action); } });
 });
 function saveTriConfig() { triConfigs[editingTriIdx] = { label: document.getElementById('triLabelInput').value.trim().toUpperCase() || ("T" + (editingTriIdx + 1)), action: document.getElementById('triActionSelect').value, url: document.getElementById('triUrlInput').value.trim() }; localStorage.setItem('ksk360_tris', JSON.stringify(triConfigs)); renderTris(); closeAllModals(); }
-function getPos(e) {
-  var r = cvs.getBoundingClientRect(), t = (e.touches && e.touches) || (e.changedTouches && e.changedTouches) || e;
-  return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) };
-}
-cvs.addEventListener('mousedown', onDown); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onUp);
-cvs.addEventListener('touchstart', onDown, { passive: false }); window.addEventListener('touchmove', onMove, { passive: false }); window.addEventListener('touchend', onUp);
+
+function getPos(e) { var r = cvs.getBoundingClientRect(), t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e; return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) }; }
+cvs.addEventListener('pointerdown', onDown); window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
 
 function onDown(e) {
   if (e.target !== cvs) return;
   idleSec = 0; var p = getPos(e); lastX = startX = p.x; lastY = startY = p.y;
   var cx = W / 2, cy = H / 2 + 24, dist = Math.hypot(p.x - cx, p.y - cy);
-  if (morphVal < 0.5 && dist > R * 1.185 && dist <= R * 1.36) { dragMode = 'outRing'; lastAngle = Math.atan2(p.y - cy, p.x - cx); }
-  else if (morphVal < 0.5 && dist > R * 1.01 && dist <= R * 1.185) { dragMode = 'inRing'; lastAngle = Math.atan2(p.y - cy, p.x - cx); }
+  if (morphVal < 0.5 && dist > R * 1.195 && dist <= R * 1.38) { dragMode = 'outRing'; lastAngle = Math.atan2(p.y - cy, p.x - cx); }
+  else if (morphVal < 0.5 && dist > R * 1.01 && dist <= R * 1.195) { dragMode = 'inRing'; lastAngle = Math.atan2(p.y - cy, p.x - cx); }
   else if ((morphVal < 0.5 && dist <= R * 1.01) || (morphVal >= 0.5 && p.y >= 74)) { dragMode = 'sphere'; }
   else { dragMode = null; }
 }
 function onMove(e) {
   if (!dragMode) return;
-  if (e.cancelable) e.preventDefault();
   idleSec = 0; var p = getPos(e), cx = W / 2, cy = H / 2 + 24;
   if (dragMode === 'inRing' || dragMode === 'outRing') {
     var ang = Math.atan2(p.y - cy, p.x - cx), dA = ang - lastAngle;
@@ -618,18 +618,14 @@ function onUp(e) {
   var p = getPos(e), cx = W / 2, cy = H / 2 + 24;
   if (Math.hypot(p.x - startX, p.y - startY) < 10) {
     if (dragMode === 'inRing') {
-      for (var i = 0; i < renderedInRing.length; i++) if (Math.hypot(p.x - renderedInRing[i].x, p.y - renderedInRing[i].y) <= renderedInRing[i].r) { handleAction(renderedInRing[i].node.action); break; }
+      for (var i = 0; i < renderedInRing.length; i++) if (Math.hypot(p.x - renderedInRing[i].x, p.y - renderedInRing[i].y) <= renderedInRing[i].r) { var nd = renderedInRing[i].node; if (nd.url) window.open(nd.url, '_blank'); else handleAction(nd.action); break; }
     } else if (dragMode === 'outRing') {
-      for (var j = 0; j < renderedOutRing.length; j++) if (Math.hypot(p.x - renderedOutRing[j].x, p.y - renderedOutRing[j].y) <= renderedOutRing[j].r) { handleAction(renderedOutRing[j].node.action); break; }
+      for (var j = 0; j < renderedOutRing.length; j++) if (Math.hypot(p.x - renderedOutRing[j].x, p.y - renderedOutRing[j].y) <= renderedOutRing[j].r) { var nd2 = renderedOutRing[j].node; if (nd2.url) window.open(nd2.url, '_blank'); else handleAction(nd2.action); break; }
     } else if (dragMode === 'sphere') {
       var insideView = (morphVal < 0.5 && Math.hypot(p.x - cx, p.y - cy) <= R) || (morphVal >= 0.5 && p.y >= 74);
       if (insideView) {
         for (var k = renderedNodes.length - 1; k >= 0; k--) {
-          if (pointInPoly(p.x, p.y, renderedNodes[k].poly)) {
-            var it = renderedNodes[k].item;
-            if (it.fn) handleAction(it.fn); else openSector(it);
-            break;
-          }
+          if (pointInPoly(p.x, p.y, renderedNodes[k].poly)) { var it = renderedNodes[k].item; if (it.fn) handleAction(it.fn); else openSector(it); break; }
         }
       }
     }
@@ -657,9 +653,8 @@ function saveNewSlot() {
 }
 function diveIn() { if (!selectedSector || !selectedSector.sub) return; historyStack.push({ list: baseList, title: document.getElementById('levelTitle').innerText, lon: scrollLon, lat: scrollLat }); baseList = selectedSector.sub; activeList = selectedSector.sub; scrollLon = 0; scrollLat = 0; document.getElementById('levelTitle').innerText = "КОНТУР // " + selectedSector.title; document.getElementById('backBtn').style.display = 'inline-block'; closeAllModals(); }
 function goBack() { if (!historyStack.length) return; var p = historyStack.pop(); baseList = p.list; activeList = p.list; scrollLon = p.lon || 0; scrollLat = p.lat || 0; document.getElementById('levelTitle').innerText = p.title; if (!historyStack.length) document.getElementById('backBtn').style.display = 'none'; closeAllModals(); }
-
 (function initSystem() { try { var s = JSON.parse(localStorage.getItem('ksk360_full_archive') || 'null'); if (Array.isArray(s) && s.length) { ROOT_SECTORS = s; baseList = s; activeList = s; } } catch (e) {} saveSettings(); runHardwareDiag(); draw(); })();
+
 </script>
 </body>
 </html>
-
